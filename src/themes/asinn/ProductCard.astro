@@ -27,6 +27,7 @@ interface Props {
 
 const { card, index = 0, headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
+const isControl360Demo = card.name === 'ASINN CONTROL 360 | Dashboard jurídico — demostración';
 ---
 
 <li class="reveal group overflow-hidden rounded-[18px] border border-line bg-white p-3 shadow-sm transition-shadow hover:shadow-md" style={`animation-delay:${Math.min(index, 8) * 60}ms`}>
@@ -35,18 +36,19 @@ const Heading = headingLevel;
       <StoreImage
         image={card.image}
         fade
-        class={`aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]${card.inStock ? '' : ' opacity-60'}`}
+        class={`aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]${card.inStock || isControl360Demo ? '' : ' opacity-60'}`}
       />
       {
-        !card.inStock && (
+        !card.inStock && !isControl360Demo && (
           <span class="absolute left-3 top-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs uppercase tracking-widest text-muted ring-1 ring-line">
             No disponible
           </span>
         )
       }
+      {isControl360Demo && <span class="absolute left-3 top-3 rounded-full bg-[#0f2747] px-3 py-1 text-[10px] font-bold tracking-wider text-white">DEMOSTRACIÓN · SIN COBRO</span>}
     </div>
     <Heading class="mt-4 text-base font-bold leading-snug tracking-tight text-[#0f2747] break-words">{card.name}</Heading>
-    <p class="mt-2 text-lg font-bold tabular-nums text-[#0f2747]">{card.formattedPrice}</p>
-    <span class="mt-4 inline-flex min-h-10 items-center rounded-full bg-[#eaf1ff] px-4 text-xs font-bold text-[#1457d7]">Consultar detalles →</span>
+    {isControl360Demo ? <p class="mt-2 text-sm font-semibold text-[#286cf4]">Referencia ilustrativa: {card.formattedPrice}</p> : <p class="mt-2 text-lg font-bold tabular-nums text-[#0f2747]">{card.formattedPrice}</p>}
+    <span class="mt-4 inline-flex min-h-10 items-center rounded-full bg-[#eaf1ff] px-4 text-xs font-bold text-[#1457d7]">{isControl360Demo ? 'Explorar muestra interactiva →' : 'Consultar detalles →'}</span>
   </a>
 </li>

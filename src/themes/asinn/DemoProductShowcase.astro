@@ -1,0 +1,278 @@
+---
+import type { ProductDetailModel } from '../../features/storefront/models';
+import ProductGallery from '../../features/storefront/controls/ProductGallery.astro';
+interface Props { model: ProductDetailModel; }
+const { model } = Astro.props;
+const whatsapp = 'https://wa.me/524492588768?text=' + encodeURIComponent('Hola, deseo conocer la demostración de ASINN CONTROL 360.');
+const scenarios = [
+  { number: '01', title: 'Panel ejecutivo', text: 'Indicadores, distribución de asuntos y prioridades organizados en un mismo espacio.' },
+  { number: '02', title: 'Seguimiento procesal', text: 'Cronologías, control de actuaciones, vencimientos y próxima acción.' },
+  { number: '03', title: 'Estrategia jurídica', text: 'Organización de medios de defensa, investigación y rutas de revisión.' },
+];
+---
+<section class="asinndemo" aria-label="Ficha de demostración ASINN CONTROL 360">
+  <nav class="asinndemo-breadcrumb" aria-label="Navegación">
+    <a href="/">Inicio</a><span aria-hidden="true">/</span>
+    <a href="/categories/dashboards-gestion-juridica">Dashboards jurídicos</a><span aria-hidden="true">/</span>
+    <span>CONTROL 360</span>
+  </nav>
+  <div class="asinndemo-strip">
+    <span class="asinndemo-spot"></span>
+    EDICIÓN DE DEMOSTRACIÓN · SIN COMPRAS NI CARGOS REALES
+    <a href="https://asinnfirma.com/" rel="noopener noreferrer">ASINN Institucional ↗</a>
+  </div>
+  <div class="asinndemo-main">
+    <div class="asinndemo-media">
+      <div class="asinndemo-gallery">
+        <ProductGallery images={model.images} hero={model.heroImage} soldOut={false} />
+        <div class="asinndemo-media-actions">
+          <div class="asinndemo-slidecount"><span data-asinn-slide>01</span> / 03 <span class="asinndemo-muted">· Vistas ilustrativas</span></div>
+          <button type="button" data-asinn-autoplay aria-pressed="false" class="asinndemo-autoplay">▶ Activar recorrido</button>
+        </div>
+      </div>
+      <div class="asinndemo-caption"><span class="asinndemo-icon">✧</span> Ilustraciones diseñadas para mostrar posibilidades visuales. No representan expedientes reales.</div>
+    </div>
+    <div class="asinndemo-information">
+      <div class="asinndemo-kicker">ASINN LAB / EXPERIENCIA DIGITAL 001</div>
+      <h1>ASINN <em>CONTROL 360</em></h1>
+      <p class="asinndemo-lead">Una nueva manera de visualizar la gestión jurídica.</p>
+      <p class="asinndemo-text">Imagina expedientes, actuaciones, prioridades, documentos y herramientas de análisis en una misma experiencia. Este concepto demuestra cómo podría presentarse un producto tecnológico dentro del ecosistema de <strong>ASINN Firma Jurídica Estratégica</strong>.</p>
+      <div class="asinndemo-chips"><span>Gestión de expedientes</span><span>Dashboard</span><span>Recursos jurídicos</span><span>Formato digital</span></div>
+      <div class="asinndemo-price-panel">
+        <div>
+          <span class="asinndemo-price-label">PRECIO DE EJEMPLO · NO ES UNA OFERTA COMERCIAL</span>
+          <div class="asinndemo-price">{model.formattedPrice} <small>MXN</small></div>
+          <p>Importe ficticio para presentar el diseño. El producto no puede añadirse al carrito ni pagarse.</p>
+        </div>
+        <span class="asinndemo-lock" aria-label="Pagos deshabilitados">🔒</span>
+      </div>
+      <div class="asinndemo-buttons">
+        <a class="asinndemo-primary" href="#solicitar-demo">Solicitar información <span aria-hidden="true">↗</span></a>
+        <a class="asinndemo-secondary" href="#explorar-demo">Explorar funciones ↓</a>
+      </div>
+      <div class="asinndemo-credibility">
+        <div><span>✓</span> Adaptado a móvil y escritorio</div>
+        <div><span>✓</span> Sin datos de clientes reales</div>
+        <div><span>✓</span> Integrado al catálogo ASINN</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="explorar-demo" class="asinndemo-section">
+    <div class="asinndemo-section-heading"><p>EXPLORA LA EXPERIENCIA</p><h2>Tres perspectivas, un solo centro de control.</h2><span>Selecciona las miniaturas de la galería superior para cambiar las ilustraciones.</span></div>
+    <div class="asinndemo-scenarios">
+      {scenarios.map((item) => (
+        <article class="asinndemo-scenario">
+          <span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="asinndemo-split" aria-label="Alcance demostrativo">
+    <div class="asinndemo-editorial">
+      <p class="asinndemo-smalltitle">DISEÑADO PARA EL ECOSISTEMA ASINN</p>
+      <h2>De la información dispersa a una <em>perspectiva estratégica.</em></h2>
+      <p>Una ficha comercial puede mostrar características, explicar el alcance, presentar distintos formatos, incorporar material multimedia, compartir recursos y ofrecer canales de contratación sin convertir la tienda en un sistema rígido.</p>
+      <div class="asinndemo-timeline">
+        <div><span>01</span><strong>Identificar</strong><small>Asunto, etapa y autoridad</small></div>
+        <div><span>02</span><strong>Organizar</strong><small>Actuaciones y documentos</small></div>
+        <div><span>03</span><strong>Priorizar</strong><small>Riesgos, plazos y seguimiento</small></div>
+      </div>
+    </div>
+    <div class="asinndemo-video-preview">
+      <div class="asinndemo-play-icon" aria-hidden="true">▶</div>
+      <span>RECORRIDO VISUAL</span>
+      <h3>Explora las tres vistas</h3>
+      <p>El carrusel de la izquierda puede reproducir automáticamente las ilustraciones, o puedes recorrerlas manualmente.</p>
+      <button type="button" data-asinn-go-gallery>Ver galería ↑</button>
+      <small>Demostración interactiva sin vídeo externo ni cookies de terceros.</small>
+    </div>
+  </section>
+  <section class="asinndemo-payments" aria-label="Posibilidades de pago">
+    <div><p class="asinndemo-smalltitle">EXPERIENCIA DE COMPRA · EJEMPLO</p><h2>¿Cómo podría contratarse?</h2><p>La tienda puede combinar pagos electrónicos con solicitudes de cotización. Los siguientes métodos se muestran únicamente como concepto de diseño.</p></div>
+    <div class="asinndemo-payment-list">
+      <div><span>▣</span><strong>Tarjeta bancaria</strong><small>Stripe · no habilitado para este ejemplo</small></div>
+      <div><span>⇄</span><strong>Transferencia</strong><small>Sujeta a verificación y confirmación manual</small></div>
+      <div><span>✉</span><strong>Cotización personalizada</strong><small>Consultar alcance y disponibilidad</small></div>
+    </div>
+    <p class="asinndemo-note">Esta página no solicita tarjetas, no genera órdenes, no confirma servicios y no recibe dinero. El inventario del producto está bloqueado para checkout.</p>
+  </section>
+  <div class="asinndemo-bottom">
+    <section id="solicitar-demo" class="asinndemo-contact">
+      <p class="asinndemo-smalltitle">CONTACTO DIRECTO</p>
+      <h2>Imagina tu propia herramienta jurídica.</h2>
+      <p>Completa este formulario sencillo. Al pulsar «Continuar en WhatsApp» se prepara un mensaje; podrás revisarlo antes de enviarlo.</p>
+      <form data-asinn-demo-form action="mailto:info@asinnfirma.com" method="GET">
+        <label>Nombre o despacho<input type="text" name="nombre" required maxlength="80" placeholder="¿Cómo podemos llamarte?" autocomplete="name" /></label>
+        <label>Correo (opcional)<input type="email" name="correo" maxlength="120" placeholder="ejemplo@correo.com" autocomplete="email" /></label>
+        <label>Área de interés<select name="interes" required><option value="">Seleccionar...</option><option>Dashboard jurídico</option><option>Gestión documental</option><option>Amparo y recursos</option><option>Asesoría y desarrollo</option></select></label>
+        <button type="submit">Continuar en WhatsApp ↗</button>
+        <small>No se almacena la información en MINSHOP. El mensaje se prepara localmente y sólo se comparte si lo envías desde WhatsApp.</small>
+      </form>
+      <a class="asinndemo-contact-alt" href={whatsapp} target="_blank" rel="noopener noreferrer">Ir directamente a WhatsApp ↗</a>
+    </section>
+    <section class="asinndemo-faq">
+      <p class="asinndemo-smalltitle">PREGUNTAS FRECUENTES</p>
+      <h2>Lo importante, con claridad.</h2>
+      <details open><summary>¿Este dashboard ya se vende?</summary><p>No. Es una muestra de presentación comercial y navegación. Sus características y su precio son ilustrativos.</p></details>
+      <details><summary>¿Puedo realizar una compra de prueba?</summary><p>No. El sistema de pagos de esta ficha está deshabilitado. Puedes explorar la galería y contactar con ASINN sin generar cargos.</p></details>
+      <details><summary>¿Qué contenido puede integrarse?</summary><p>Imágenes, secuencias, secciones informativas, enlaces, formularios, recursos descargables y, después de verificarse, pasarelas de cobro.</p></details>
+      <details><summary>¿Puede adaptarse a otros productos?</summary><p>Sí. La identidad y la composición pueden utilizarse como punto de partida para otros recursos, sin alterar los componentes de compra ya existentes.</p></details>
+    </section>
+  </div>
+  <div class="asinndemo-ending"><div><strong>ASINN</strong><span>Conocimiento · Estrategia · Defensa</span></div><a href="/">← Volver al catálogo</a></div>
+</section>
+
+<style>
+.asinndemo{color:#142238;font-family:Inter,"Segoe UI",Arial,sans-serif;max-width:1240px;margin:0 auto;}
+.asinndemo *{box-sizing:border-box;}
+.asinndemo a{text-decoration:none;}
+.asinndemo-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#596879;font-size:12px;margin:0 0 20px;}
+.asinndemo-breadcrumb a:hover{color:#286cf4;}
+.asinndemo-strip{display:flex;align-items:center;gap:10px;min-height:42px;background:#0f2747;border-radius:12px;padding:10px 18px;color:#fff;font-size:10px;letter-spacing:.11em;font-weight:750;margin-bottom:26px;}
+.asinndemo-strip a{margin-left:auto;color:#dce9ff;text-decoration:underline;font-size:10px;}
+.asinndemo-spot{width:8px;height:8px;background:#66c2ff;border-radius:50%;flex:none;}
+.asinndemo-main{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(24px,4vw,55px);align-items:start;}
+.asinndemo-gallery{padding:12px;background:#f6f8fb;border:1px solid #dce3eb;border-radius:22px;overflow:hidden;}
+.asinndemo-gallery :global([data-hero-track]){border-radius:13px;}
+.asinndemo-gallery :global([data-hero-track] img){background:#edf4fd;}
+.asinndemo-gallery :global(a[href^="#pi-"]){border-radius:10px;overflow:hidden;}
+.asinndemo-media-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 2px 5px;}
+.asinndemo-slidecount{font-size:12px;letter-spacing:.09em;font-weight:800;color:#15365c;}
+.asinndemo-muted{font-weight:400;color:#596879;letter-spacing:0;}
+.asinndemo-autoplay{cursor:pointer;border:1px solid #cbdcf0;border-radius:999px;padding:9px 14px;background:#fff;font-size:11px;font-weight:800;color:#0f2747;}
+.asinndemo-autoplay:hover{background:#eaf1ff;}
+.asinndemo-caption{font-size:11px;line-height:1.6;color:#60758d;margin-top:14px;}
+.asinndemo-icon{color:#286cf4;font-size:18px;}
+.asinndemo-kicker{font-size:11px;letter-spacing:.18em;color:#286cf4;font-weight:800;margin-bottom:16px;}
+.asinndemo-information h1{font-size:clamp(35px,4vw,59px);line-height:1.05;letter-spacing:-.055em;font-weight:850;color:#0f2747;margin:0;}
+.asinndemo-information h1 em{display:block;font-family:Georgia,serif;font-size:.88em;line-height:1.2;letter-spacing:-.045em;font-weight:400;color:#23548d;}
+.asinndemo-lead{font-family:Georgia,serif;font-size:clamp(21px,2.4vw,28px);line-height:1.3;color:#15375f;margin:19px 0 12px;}
+.asinndemo-text{color:#596879;font-size:15px;line-height:1.8;}
+.asinndemo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0;}
+.asinndemo-chips span{padding:7px 11px;background:#eaf1ff;border-radius:999px;color:#23527d;font-size:11px;font-weight:700;}
+.asinndemo-price-panel{display:flex;justify-content:space-between;gap:12px;background:#f6f8fb;border:1px solid #dce3eb;border-radius:18px;padding:22px;}
+.asinndemo-price-label{font-size:10px;letter-spacing:.09em;font-weight:800;color:#667e98;}
+.asinndemo-price{font-size:34px;font-weight:850;color:#0f2747;line-height:1.4;}
+.asinndemo-price small{font-size:13px;font-weight:650;}
+.asinndemo-price-panel p{margin:0;font-size:12px;line-height:1.6;color:#657992;}
+.asinndemo-lock{align-self:flex-start;font-size:22px;}
+.asinndemo-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px;}
+.asinndemo-primary,.asinndemo-secondary{display:inline-flex;justify-content:center;align-items:center;gap:15px;min-height:49px;border-radius:999px;padding:12px 22px;font-size:13px;font-weight:800;}
+.asinndemo-primary{background:#286cf4;color:white;}
+.asinndemo-primary:hover{background:#1457d7;}
+.asinndemo-secondary{border:1px solid #dce3eb;color:#0f2747;background:#fff;}
+.asinndemo-secondary:hover{background:#eaf1ff;}
+.asinndemo-credibility{display:flex;flex-wrap:wrap;gap:10px 19px;margin-top:20px;font-size:11px;color:#60758d;}
+.asinndemo-credibility span{font-weight:800;color:#1b73b9;}
+.asinndemo-section{margin-top:85px;}
+.asinndemo-section-heading{text-align:center;max-width:760px;margin:0 auto 30px;}
+.asinndemo-section-heading>p,.asinndemo-smalltitle{font-size:11px;font-weight:850;letter-spacing:.16em;color:#286cf4;}
+.asinndemo-section h2,.asinndemo-editorial h2,.asinndemo-payments h2,.asinndemo-contact h2,.asinndemo-faq h2{font-size:clamp(26px,3vw,39px);line-height:1.18;letter-spacing:-.035em;font-weight:800;color:#0f2747;margin:11px 0 13px;}
+.asinndemo-section-heading>span{color:#596879;font-size:14px;}
+.asinndemo-scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.asinndemo-scenario{border:1px solid #dce3eb;background:#fff;border-radius:20px;padding:25px;}
+.asinndemo-scenario>span{font-family:Georgia,serif;color:#a5bada;font-size:30px;}
+.asinndemo-scenario h3{font-size:20px;color:#0f2747;font-weight:800;margin:15px 0 8px;}
+.asinndemo-scenario p{font-size:13px;line-height:1.8;color:#596879;}
+.asinndemo-split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:74px;align-items:stretch;}
+.asinndemo-editorial{background:#f6f8fb;border-radius:23px;padding:clamp(25px,4vw,45px);}
+.asinndemo-editorial h2 em{font-family:Georgia,serif;font-weight:400;color:#23548d;}
+.asinndemo-editorial>p:not(.asinndemo-smalltitle){font-size:14px;color:#596879;line-height:1.8;}
+.asinndemo-timeline{display:grid;gap:10px;margin-top:21px;}
+.asinndemo-timeline>div{display:grid;grid-template-columns:35px 1fr;column-gap:12px;align-items:start;}
+.asinndemo-timeline>div span{grid-row:span 2;font-size:18px;font-family:Georgia,serif;color:#286cf4;}
+.asinndemo-timeline strong{font-size:14px;}
+.asinndemo-timeline small{font-size:12px;color:#60758d;}
+.asinndemo-video-preview{background:radial-gradient(circle at 85% 5%,#3c70ae,#0b1c36 58%);border-radius:23px;padding:clamp(25px,4vw,45px);color:#fff;min-height:405px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.asinndemo-video-preview span{letter-spacing:.17em;font-size:11px;font-weight:750;color:#a6c5ff;}
+.asinndemo-video-preview h3{font-size:clamp(26px,2.8vw,38px);font-family:Georgia,serif;margin:14px 0;}
+.asinndemo-video-preview p{font-size:14px;line-height:1.8;color:#d5e3fa;}
+.asinndemo-play-icon{font-size:23px;width:68px;height:68px;border:1px solid #688cb7;background:#ffffff18;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;}
+.asinndemo-video-preview button{border:1px solid #a7c2e5;border-radius:99px;background:#fff;color:#0f2747;font-size:13px;font-weight:750;padding:12px 19px;cursor:pointer;margin:13px 0 18px;}
+.asinndemo-video-preview small{font-size:11px;color:#aac1df;line-height:1.5;}
+.asinndemo-payments{margin-top:72px;padding:clamp(24px,4vw,40px);border:1px solid #dce3eb;border-radius:24px;background:#fbfcff;}
+.asinndemo-payments>div:first-child p:not(.asinndemo-smalltitle){color:#596879;font-size:14px;line-height:1.7;max-width:660px;}
+.asinndemo-payment-list{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:24px;}
+.asinndemo-payment-list>div{display:flex;flex-direction:column;gap:9px;border-radius:14px;background:#fff;border:1px solid #dce3eb;padding:20px;}
+.asinndemo-payment-list>div span{font-size:29px;color:#286cf4;}
+.asinndemo-payment-list strong{font-size:15px;color:#0f2747;}
+.asinndemo-payment-list small{font-size:12px;color:#667d95;line-height:1.5;}
+.asinndemo-note{font-size:12px;color:#697b90;line-height:1.7;margin-top:18px;}
+.asinndemo-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;margin:73px 0 66px;}
+.asinndemo-contact>p:not(.asinndemo-smalltitle),.asinndemo-faq>p{font-size:14px;color:#596879;line-height:1.7;}
+.asinndemo-contact form{margin-top:22px;display:grid;gap:14px;}
+.asinndemo-contact label{font-size:12px;font-weight:750;color:#0f2747;display:grid;gap:7px;}
+.asinndemo-contact input,.asinndemo-contact select{width:100%;height:46px;border:1px solid #cbd9e8;border-radius:10px;padding:11px 13px;background:#fff;color:#15283d;font-size:14px;min-width:0;}
+.asinndemo-contact input:focus,.asinndemo-contact select:focus{outline:2px solid #286cf4;outline-offset:1px;}
+.asinndemo-contact form button{height:48px;border-radius:11px;background:#286cf4;color:#fff;font-size:13px;font-weight:800;cursor:pointer;border:0;}
+.asinndemo-contact form button:hover{background:#1457d7;}
+.asinndemo-contact form small{font-size:11px;color:#687d93;line-height:1.6;}
+.asinndemo-contact-alt{display:inline-block;color:#1457d7;text-decoration:underline;margin-top:18px;font-size:13px;font-weight:700;}
+.asinndemo-faq details{border-bottom:1px solid #dce3eb;padding:17px 0;}
+.asinndemo-faq summary{font-size:14px;font-weight:750;cursor:pointer;color:#0f2747;list-style:revert;}
+.asinndemo-faq details p{font-size:13px;line-height:1.7;color:#596879;margin:11px 0 0;}
+.asinndemo-ending{border-top:1px solid #dce3eb;padding:25px 0;display:flex;justify-content:space-between;align-items:center;gap:15px;}
+.asinndemo-ending>div{display:flex;flex-direction:column;}
+.asinndemo-ending strong{font-family:Georgia,serif;color:#0f2747;letter-spacing:.18em;font-size:25px;}
+.asinndemo-ending span{font-size:10px;color:#60758d;}
+.asinndemo-ending a{color:#1457d7;font-size:13px;font-weight:750;}
+@media(max-width:850px){.asinndemo-main{grid-template-columns:1fr;}.asinndemo-media{max-width:700px;}.asinndemo-split,.asinndemo-bottom{grid-template-columns:1fr;}.asinndemo-payment-list{grid-template-columns:1fr 1fr;}.asinndemo-scenarios{grid-template-columns:1fr 1fr;}.asinndemo-section{margin-top:58px;}}
+@media(max-width:600px){.asinndemo-strip{flex-wrap:wrap;font-size:9px;line-height:1.6;}.asinndemo-strip a{margin-left:0;}.asinndemo-information h1{font-size:37px;}.asinndemo-main{gap:23px;}.asinndemo-payment-list,.asinndemo-scenarios{grid-template-columns:1fr;}.asinndemo-split{margin-top:48px;}.asinndemo-bottom{margin-top:50px;gap:35px;}.asinndemo-media-actions{flex-wrap:wrap;}.asinndemo-section{margin-top:46px;}.asinndemo-credibility{display:grid;}.asinndemo-price-panel{padding:16px;}}
+@media(prefers-reduced-motion:reduce){.asinndemo-gallery :global([data-hero-track]){scroll-behavior:auto;}}
+</style>
+
+<script>
+  const track = document.querySelector('[data-hero-track]');
+  const toggle = document.querySelector('[data-asinn-autoplay]');
+  const counter = document.querySelector('[data-asinn-slide]');
+  const goGallery = document.querySelector('[data-asinn-go-gallery]');
+  if (track instanceof HTMLElement && toggle instanceof HTMLButtonElement) {
+    const frames = Array.from(track.querySelectorAll('img[id^="pi-"]'));
+    let ticker: number | null = null;
+    let index = 0;
+    const stop = () => {
+      if (ticker !== null) window.clearInterval(ticker);
+      ticker = null;
+      toggle.textContent = '▶ Activar recorrido';
+      toggle.setAttribute('aria-pressed', 'false');
+    };
+    const start = () => {
+      if (frames.length < 2) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      stop();
+      toggle.textContent = 'Ⅱ Pausar recorrido';
+      toggle.setAttribute('aria-pressed', 'true');
+      ticker = window.setInterval(() => {
+        if (document.hidden) return;
+        index = (index + 1) % frames.length;
+        const frame = frames[index];
+        if (frame instanceof HTMLElement) track.scrollTo({left: frame.offsetLeft, behavior: 'smooth'});
+        if (counter) counter.textContent = String(index + 1).padStart(2, '0');
+      }, 4500);
+    };
+    toggle.addEventListener('click', () => ticker === null ? start() : stop());
+    track.addEventListener('pointerdown', stop, {passive: true});
+    track.addEventListener('scroll', () => {
+      const nearest = frames.reduce((acc, el, i) => el instanceof HTMLElement && Math.abs(el.offsetLeft - track.scrollLeft) < Math.abs((frames[acc] as HTMLElement).offsetLeft - track.scrollLeft) ? i : acc, 0);
+      index = nearest;
+      if (counter) counter.textContent = String(nearest + 1).padStart(2, '0');
+    }, {passive:true});
+    if (goGallery instanceof HTMLButtonElement) goGallery.addEventListener('click', () => {track.scrollIntoView({behavior:'smooth',block:'center'}); start();});
+  }
+  const form = document.querySelector('[data-asinn-demo-form]');
+  if (form instanceof HTMLFormElement) form.addEventListener('submit', (event) => {
+    if (!form.reportValidity()) return;
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? '').trim().slice(0,120);
+    const msg = [
+      'Hola, quiero conocer ASINN CONTROL 360 (ficha demostrativa).',
+      'Nombre: ' + value('nombre'),
+      ...(value('correo') ? ['Correo: ' + value('correo')] : []),
+      'Interés: ' + value('interes'),
+      'Enlace: https://asinnfirmaminshop.asinnfirma.workers.dev/products/asinn-control-360-demo',
+    ].join('\n');
+    window.open('https://wa.me/524492588768?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  });
+</script>

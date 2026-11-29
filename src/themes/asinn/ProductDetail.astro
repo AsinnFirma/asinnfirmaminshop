@@ -1,6 +1,7 @@
 ---
 import type { ProductDetailModel, ProductPurchaseModel } from '../../features/storefront/models';
 import ProductCard from './ProductCard.astro';
+import DemoProductShowcase from './DemoProductShowcase.astro';
 import ProductGallery from '../../features/storefront/controls/ProductGallery.astro';
 import ProductPurchaseForm from '../../features/storefront/controls/ProductPurchaseForm.astro';
 
@@ -23,8 +24,10 @@ interface Props {
 }
 
 const { model, purchase } = Astro.props;
+const isControl360Demo = model.name === 'ASINN CONTROL 360 | Dashboard jurídico — demostración';
 ---
 
+{isControl360Demo ? <DemoProductShowcase model={model} /> : <>
 <a href={model.backHref} class="text-xs uppercase tracking-widest text-faint hover:text-brand">
   &larr; Volver a recursos y servicios
 </a>
@@ -131,3 +134,5 @@ const { model, purchase } = Astro.props;
     </section>
   )
 }
+
+</>}
