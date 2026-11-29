@@ -1,8 +1,11 @@
 ---
-import type { ProductDetailModel } from '../../features/storefront/models';
+import type { ProductDetailModel, ProductPurchaseModel } from '../../features/storefront/models';
 import ProductGallery from '../../features/storefront/controls/ProductGallery.astro';
-interface Props { model: ProductDetailModel; }
-const { model } = Astro.props;
+import ProductPurchaseForm from '../../features/storefront/controls/ProductPurchaseForm.astro';
+interface Props { model: ProductDetailModel; purchase: ProductPurchaseModel; }
+const { model, purchase } = Astro.props;
+const galleryCount = Math.max(1, model.images.length);
+const demoPurchase = { ...purchase, showAddToCart: false, showBuyNow: false };
 const whatsapp = 'https://wa.me/524492588768?text=' + encodeURIComponent('Hola, deseo conocer la demostración de ASINN CONTROL 360.');
 const scenarios = [
   { number: '01', title: 'Panel ejecutivo', text: 'Indicadores, distribución de asuntos y prioridades organizados en un mismo espacio.' },
@@ -24,10 +27,10 @@ const scenarios = [
   <div class="asinndemo-main">
     <div class="asinndemo-media">
       <div class="asinndemo-gallery">
-        <ProductGallery images={model.images} hero={model.heroImage} soldOut={false} />
+        <ProductGallery images={model.images} hero={model.heroImage} soldOut={model.soldOut} soldOutLabel="Demostración no disponible para compra" />
         <div class="asinndemo-media-actions">
-          <div class="asinndemo-slidecount"><span data-asinn-slide>01</span> / 03 <span class="asinndemo-muted">· Vistas ilustrativas</span></div>
-          <button type="button" data-asinn-autoplay aria-pressed="false" class="asinndemo-autoplay">▶ Activar recorrido</button>
+          <div class="asinndemo-slidecount"><span data-asinn-slide>01</span> / {String(galleryCount).padStart(2, '0')} <span class="asinndemo-muted">· Vistas ilustrativas</span></div>
+          <button type="button" disabled={galleryCount < 2} data-asinn-autoplay aria-pressed="false" class="asinndemo-autoplay">▶ Activar recorrido</button>
         </div>
       </div>
       <div class="asinndemo-caption"><span class="asinndemo-icon">✧</span> Ilustraciones diseñadas para mostrar posibilidades visuales. No representan expedientes reales.</div>
@@ -41,11 +44,12 @@ const scenarios = [
       <div class="asinndemo-price-panel">
         <div>
           <span class="asinndemo-price-label">PRECIO DE EJEMPLO · NO ES UNA OFERTA COMERCIAL</span>
-          <div class="asinndemo-price">{model.formattedPrice} <small>MXN</small></div>
+          <div class="asinndemo-price">{model.formattedPrice} <small>{model.currency.toUpperCase()}</small></div>
           <p>Importe ficticio para presentar el diseño. El producto no puede añadirse al carrito ni pagarse.</p>
         </div>
         <span class="asinndemo-lock" aria-label="Pagos deshabilitados">🔒</span>
       </div>
+      <ProductPurchaseForm model={demoPurchase} />
       <div class="asinndemo-buttons">
         <a class="asinndemo-primary" href="#solicitar-demo">Solicitar información <span aria-hidden="true">↗</span></a>
         <a class="asinndemo-secondary" href="#explorar-demo">Explorar funciones ↓</a>
@@ -83,7 +87,7 @@ const scenarios = [
       <div class="asinndemo-play-icon" aria-hidden="true">▶</div>
       <span>RECORRIDO VISUAL</span>
       <h3>Explora las tres vistas</h3>
-      <p>El carrusel de la izquierda puede reproducir automáticamente las ilustraciones, o puedes recorrerlas manualmente.</p>
+      <p>La galería utiliza las imágenes registradas en Minshop; puedes recorrerlas manualmente o activar el recorrido cuando haya varias.</p>
       <button type="button" data-asinn-go-gallery>Ver galería ↑</button>
       <small>Demostración interactiva sin vídeo externo ni cookies de terceros.</small>
     </div>
