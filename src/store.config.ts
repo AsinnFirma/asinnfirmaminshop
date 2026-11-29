@@ -9,10 +9,12 @@ import type { DeepPartial, SiteConfig } from './config';
  * won't conflict with your settings. See `store.config.example.ts` for the
  * build-time customization surface. Common overrides:
  *
- *   currency: 'usd',
+ * currency: 'mxn',
  *   images: { maxWidth: 1000 },
  *   orderNumber: { offset: 1000 },
  *
  * Operational switches and integrations belong in Admin → Settings.
  */
-export const storeOverrides: DeepPartial<SiteConfig> = {};
+export const storeOverrides: DeepPartial<SiteConfig> = {
+  currency: 'mxn',
+};
