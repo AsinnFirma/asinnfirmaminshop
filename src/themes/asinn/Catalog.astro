@@ -22,6 +22,9 @@ interface Props {
 }
 
 const { model } = Astro.props;
+// Preserve sample category URLs and records, but do not promote them in the institutional catalog.
+const legacyCategories = new Set(['/categories/apparel', '/categories/kitchen', '/categories/outdoors', '/categories/electronics', '/categories/home', '/categories/stationery']);
+const categories = model.categories.filter((category) => !legacyCategories.has(category.href));
 ---
 
 <div class="mb-8 rounded-[28px] border border-line bg-[#f6f8fb] px-5 py-8 sm:px-10 sm:py-12">
@@ -33,9 +36,9 @@ const { model } = Astro.props;
 </div>
 
 {
-  model.categories.length > 0 && (
+  categories.length > 0 && (
     <div class="mb-8 flex flex-wrap gap-2 text-sm font-semibold text-[#18385f]">
-      {model.categories.map((category) => (
+      {categories.map((category) => (
         <a
           href={category.href}
           class="rounded-full border border-line bg-[#eef3f8] px-4 py-2 hover:border-brand hover:text-brand"
