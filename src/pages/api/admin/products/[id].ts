@@ -120,6 +120,9 @@ export const POST: APIRoute = async ({ request, params, redirect, locals }) => {
       console.error('Search unindex (delete) failed:', err);
     }
     await purgeCacheTags([CACHE_TAG.catalog, CACHE_TAG.product(publicId)]);
+    if (request.headers.get('accept') === 'application/json') {
+      return Response.json({ deleted: publicId }, { headers: { 'cache-control': 'private, no-store' } });
+    }
     return redirect('/admin/products', 303);
   }
 
