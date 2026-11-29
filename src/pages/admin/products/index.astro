@@ -31,7 +31,7 @@ const filters = parseProductFilters(Astro.url.searchParams);
 const filterClause = productFilterClause(filters);
 const filtered = hasProductFilters(filters);
 
-const PAGE_SIZE = 30;
+const PAGE_SIZE = [30, 100, 200].includes(Number(Astro.url.searchParams.get('size'))) ? Number(Astro.url.searchParams.get('size')) : 30;
 const matchCount = await countAllProducts(env.DB, filterClause);
 const { page, offset, totalPages } = paginate(
   Astro.url.searchParams,
@@ -46,12 +46,13 @@ const menuRefs = await menuReferencesFor(env.DB, 'product', products.map((p) => 
 // a filtered list doesn't silently drop back to everything.
 const filterQuery = productFilterParams(filters);
 const hrefFor = (p: number) =>
-  queryHref('/admin/products', { ...filterQuery, sort, dir, page: p > 1 ? p : undefined });
+  queryHref('/admin/products', { ...filterQuery, sort, dir, size: PAGE_SIZE, page: p > 1 ? p : undefined });
 
 // Column header → sort by it, toggling direction (default asc on a new column).
 const sortHref = (col: string) =>
   queryHref('/admin/products', {
     ...filterQuery,
+    size: PAGE_SIZE,
     sort: col,
     dir: sort === col && dir === 'asc' ? 'desc' : 'asc',
   });
@@ -74,44 +75,52 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
     active={filtered}
     count={matchCount}
     noun="product"
-    hidden={{ sort: sort ?? undefined, dir: dir ?? undefined }}
-    search={{ name: 'q', value: filters.q, placeholder: 'Product name' }}
+    hidden={{ sort: sort ?? undefined, dir: dir ?? undefined, size: String(PAGE_SIZE) }}
+    search={{ name: 'q', value: filters.q, placeholder: 'Nombre del producto' }}
     selects={[
       {
         name: 'status',
-        label: 'Visibility',
-        anyLabel: 'All products',
+        label: 'Visibilidad',
+        anyLabel: 'Todos los productos',
         value: filters.status,
         options: PRODUCT_STATUS_OPTIONS,
       },
       {
         name: 'stock',
         label: 'Stock',
-        anyLabel: 'Any stock',
+        anyLabel: 'Cualquier existencia',
         value: filters.stock,
         options: PRODUCT_STOCK_OPTIONS,
       },
     ]}
   />
 
+  <div class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-line p-3">
+    <label class="flex items-center gap-2"><input id="bulk-all" type="checkbox" /> Seleccionar todos los visibles</label>
+    <span id="bulk-count" aria-live="polite">0 seleccionados</span>
+    <button id="bulk-delete" type="button" disabled class="rounded-md bg-red-700 px-3 py-2 text-sm text-white disabled:opacity-40">Eliminar seleccionados</button>
+    <button id="bulk-clear" type="button" class="text-sm underline">Limpiar selección</button>
+    <span class="text-sm">Mostrar: { [30, 100, 200].map(n => <a class:list={['mx-1 underline', n === PAGE_SIZE && 'font-bold']} href={queryHref('/admin/products', {...filterQuery, sort, dir, size: n})}>{n}</a>) }</span>
+    <p id="bulk-result" class="w-full text-sm" role="status"></p>
+  </div>
   <div class="sm:overflow-x-auto">
     <table class="admin-table w-full text-left text-sm sm:min-w-[42rem]">
     <thead>
       <tr class="border-b border-line text-xs uppercase tracking-widest text-gray-400">
         <th class="py-3 pr-4 font-normal">
-          <a href={sortHref('name')} class="hover:text-brand">Product{arrow('name')}</a>
+          <a href={sortHref('name')} class="hover:text-brand">Producto{arrow('name')}</a>
         </th>
         <th class="py-3 pr-4 font-normal">
-          <a href={sortHref('price')} class="hover:text-brand">Price{arrow('price')}</a>
+          <a href={sortHref('price')} class="hover:text-brand">Precio{arrow('price')}</a>
         </th>
         <th class="py-3 pr-4 font-normal">
-          <a href={sortHref('stock')} class="hover:text-brand">Stock{arrow('stock')}</a>
+          <a href={sortHref('stock')} class="hover:text-brand">Existencias{arrow('stock')}</a>
         </th>
         <th class="py-3 pr-4 font-normal">
-          <a href={sortHref('sold')} class="hover:text-brand">Sold{arrow('sold')}</a>
+          <a href={sortHref('sold')} class="hover:text-brand">Vendidos{arrow('sold')}</a>
         </th>
         <th class="py-3 pr-4 font-normal">
-          <a href={sortHref('active')} class="hover:text-brand">Active{arrow('active')}</a>
+          <a href={sortHref('active')} class="hover:text-brand">Activo{arrow('active')}</a>
         </th>
         <th class="py-3 text-right font-normal">Acciones</th>
       </tr>
@@ -121,6 +130,7 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
         products.map((p) => (
           <tr class="border-b border-line">
             <td class="py-3 pr-4">
+              <input type="checkbox" data-bulk-product={p.public_id} aria-label={`Seleccionar ${p.name}`} class="mr-2" />
               <a
                 href={`/admin/products/${p.public_id}/edit`}
                 class="flex items-center gap-3 hover:text-brand"
@@ -139,7 +149,7 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
             <td data-label="Sold" class="py-3 pr-4 tabular-nums">
               {p.sold > 0 ? p.sold : <span class="text-gray-300">0</span>}
             </td>
-            <td data-label="Activo" class="py-3 pr-4">{p.active ? 'Yes' : <span class="text-gray-400">No</span>}</td>
+            <td data-label="Activo" class="py-3 pr-4">{p.active ? 'Sí' : <span class="text-gray-400">No</span>}</td>
             <td data-label="" class="py-3 text-right">
               <div class="flex justify-end gap-4 text-xs uppercase tracking-widest">
                 <a
@@ -148,10 +158,10 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
                   rel="noopener"
                   class="text-gray-500 hover:text-brand"
                 >
-                  View ↗
+                  Ver ↗
                 </a>
                 <a href={`/admin/products/${p.public_id}/edit`} class="text-accent hover:underline">
-                  Edit
+                  Editar
                 </a>
                 <form
                   method="POST"
@@ -164,7 +174,7 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
                 >
                   <input type="hidden" name="_action" value="delete" />
                   <button type="submit" class="text-red-600 hover:underline">
-                    Delete
+                    Eliminar
                   </button>
                 </form>
               </div>
@@ -178,7 +188,7 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
             <td colspan="6" class="py-8 text-center text-gray-400">
               {/* "No products yet" would be wrong — and confusing — when the
                   store has plenty and the filter simply excluded them all. */}
-              {filtered ? 'No products match these filters.' : 'No products yet.'}
+              {filtered ? 'Ningún producto coincide con los filtros.' : 'Aún no hay productos.'}
             </td>
           </tr>
         )
@@ -189,3 +199,62 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
 
   <Pagination page={page} totalPages={totalPages} hrefFor={hrefFor} />
 </AdminLayout>
+
+<script>
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('input[data-bulk-product]'));
+  const all = document.querySelector<HTMLInputElement>('#bulk-all')!;
+  const count = document.querySelector<HTMLElement>('#bulk-count')!;
+  const button = document.querySelector<HTMLButtonElement>('#bulk-delete')!;
+  const clear = document.querySelector<HTMLButtonElement>('#bulk-clear')!;
+  const result = document.querySelector<HTMLElement>('#bulk-result')!;
+  let busy = false;
+  const selected = () => boxes.filter(box => box.checked);
+  function sync() {
+    const n = selected().length;
+    count.textContent = n + ' de ' + boxes.length + ' seleccionados';
+    all.checked = boxes.length > 0 && n === boxes.length;
+    all.indeterminate = n > 0 && n < boxes.length;
+    button.disabled = busy || n === 0;
+    all.disabled = busy || boxes.length === 0;
+    clear.disabled = busy;
+    boxes.forEach(box => { box.disabled = busy; });
+  }
+  boxes.forEach(box => box.addEventListener('change', sync));
+  all.addEventListener('change', () => { boxes.forEach(box => { box.checked = all.checked; }); sync(); });
+  clear.addEventListener('click', () => { boxes.forEach(box => { box.checked = false; }); sync(); });
+  button.addEventListener('click', async () => {
+    if (busy) return;
+    const targets = selected();
+    if (!targets.length || !window.confirm('¿Eliminar definitivamente ' + targets.length + ' productos seleccionados? Los enlaces de navegación asociados pueden dejar de mostrarse.')) return;
+    busy = true;
+    sync();
+    let done = 0;
+    let failed = 0;
+    for (const box of targets) {
+      const id = box.dataset.bulkProduct;
+      if (!id) { failed++; continue; }
+      try {
+        const response = await fetch('/api/admin/products/' + encodeURIComponent(id), {
+          method: 'POST',
+          body: new URLSearchParams({ _action: 'delete' }),
+          redirect: 'manual',
+          credentials: 'same-origin',
+        });
+        if (response.type !== 'opaqueredirect' && response.status !== 303) throw new Error('No confirmado');
+        box.closest('tr')?.remove();
+        done++;
+      } catch {
+        failed++;
+      }
+      result.textContent = 'Procesados: ' + (done + failed) + ' de ' + targets.length + '. Eliminados: ' + done + '. Sin confirmar: ' + failed + '.';
+    }
+    busy = false;
+    if (!failed) {
+      window.location.reload();
+    } else {
+      button.disabled = true;
+      result.textContent += ' Recarga la página para verificar el estado antes de reintentar.';
+    }
+  });
+  sync();
+</script>
