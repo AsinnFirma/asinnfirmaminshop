@@ -29,10 +29,10 @@ function formatSize(bytes: number | null): string | null {
 }
 ---
 
-<AdminLayout title="Media" active="media">
+<AdminLayout title="Multimedia" active="media">
   <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h1 class="font-serif text-3xl tracking-tight">Media</h1>
+      <h1 class="font-serif text-3xl tracking-tight">Multimedia</h1>
       <p class="mt-1 text-sm text-gray-500">
         {total} file{total === 1 ? '' : 's'}. Deleting here removes the file everywhere —
         it is refused while anything still uses it.
@@ -108,7 +108,7 @@ function formatSize(bytes: number | null): string | null {
               </p>
               <p class="text-xs text-gray-600">
                 {unused ? (
-                  <span class="text-gray-400">Unused</span>
+                  <span class="text-gray-400">Sin uso</span>
                 ) : (
                   <Fragment>
                     Used by{' '}

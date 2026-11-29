@@ -58,14 +58,14 @@ const sortHref = (col: string) =>
 const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓') : '');
 ---
 
-<AdminLayout title="Products" active="products">
+<AdminLayout title="Productos" active="products">
   <div class="mb-8 flex items-center justify-between">
-    <h1 class="font-serif text-3xl tracking-tight">Products</h1>
+    <h1 class="font-serif text-3xl tracking-tight">Productos</h1>
     <a
       href="/admin/products/new"
       class="rounded-md bg-brand px-4 py-2 text-xs font-medium uppercase tracking-wider text-white hover:bg-brand-hover"
     >
-      New product
+      Nuevo producto
     </a>
   </div>
 
@@ -113,7 +113,7 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
         <th class="py-3 pr-4 font-normal">
           <a href={sortHref('active')} class="hover:text-brand">Active{arrow('active')}</a>
         </th>
-        <th class="py-3 text-right font-normal">Actions</th>
+        <th class="py-3 text-right font-normal">Acciones</th>
       </tr>
     </thead>
     <tbody>
@@ -134,12 +134,12 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
                 <span class="font-medium">{p.name}</span>
               </a>
             </td>
-            <td data-label="Price" class="py-3 pr-4 tabular-nums">{formatPrice(p.price_cents)}</td>
+            <td data-label="Precio" class="py-3 pr-4 tabular-nums">{formatPrice(p.price_cents)}</td>
             <td data-label="Stock" class="py-3 pr-4 tabular-nums">{p.stock}</td>
             <td data-label="Sold" class="py-3 pr-4 tabular-nums">
               {p.sold > 0 ? p.sold : <span class="text-gray-300">0</span>}
             </td>
-            <td data-label="Active" class="py-3 pr-4">{p.active ? 'Yes' : <span class="text-gray-400">No</span>}</td>
+            <td data-label="Activo" class="py-3 pr-4">{p.active ? 'Yes' : <span class="text-gray-400">No</span>}</td>
             <td data-label="" class="py-3 text-right">
               <div class="flex justify-end gap-4 text-xs uppercase tracking-widest">
                 <a
