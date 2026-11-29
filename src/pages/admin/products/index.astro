@@ -223,7 +223,7 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
   all.addEventListener('change', () => { boxes.forEach(box => { box.checked = all.checked; }); sync(); });
   clear.addEventListener('click', () => { boxes.forEach(box => { box.checked = false; }); sync(); });
   button.addEventListener('click', async () => {
-    if (busy) return;
+    if (busy || button.disabled) return;
     const targets = selected();
     if (!targets.length || !window.confirm('¿Eliminar definitivamente ' + targets.length + ' productos seleccionados? Los enlaces de navegación asociados pueden dejar de mostrarse.')) return;
     busy = true;
@@ -237,10 +237,11 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
         const response = await fetch('/api/admin/products/' + encodeURIComponent(id), {
           method: 'POST',
           body: new URLSearchParams({ _action: 'delete' }),
-          redirect: 'manual',
+          redirect: 'error',
+          headers: { Accept: 'application/json' },
           credentials: 'same-origin',
         });
-        if (response.type !== 'opaqueredirect' && response.status !== 303) throw new Error('No confirmado');
+        if (!response.ok || (await response.json()).deleted !== id) throw new Error('No confirmado');
         box.closest('tr')?.remove();
         done++;
       } catch {
@@ -248,7 +249,6 @@ const arrow = (col: string) => (sort === col ? (dir === 'asc' ? ' ↑' : ' ↓')
       }
       result.textContent = 'Procesados: ' + (done + failed) + ' de ' + targets.length + '. Eliminados: ' + done + '. Sin confirmar: ' + failed + '.';
     }
-    busy = false;
     if (!failed) {
       window.location.reload();
     } else {
