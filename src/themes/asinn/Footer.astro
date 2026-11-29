@@ -1,0 +1,60 @@
+---
+import type { StorefrontShellModel } from '../../features/storefront/models';
+
+/**
+ * STORE-OWNED. Edit freely — this file belongs to your store.
+ *
+ * Footer links come from the merchant's navigation menu, already filtered to
+ * targets that are actually publishable, so nothing here can render a dead
+ * link. Like the header, this renders on every page.
+ */
+interface Props {
+  model: StorefrontShellModel;
+}
+
+const { model } = Astro.props;
+---
+
+<footer class="border-t border-line bg-[#0f2747] text-white">
+  <div
+    class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-4 px-6 py-12 text-sm text-[#d2dced]"
+  >
+    <div class="mr-auto"><span class="block font-serif text-3xl tracking-widest text-white">{model.storeName}</span><span class="block text-xs tracking-wider">FIRMA JURÍDICA ESTRATÉGICA</span><span class="mt-2 block text-xs">&copy; {model.storeName}</span></div>
+    <a href="https://asinnfirma.com/" class="hover:underline">Sitio institucional</a>
+    <a href="mailto:info@asinnfirma.com" class="hover:underline">Contacto</a>
+    {
+      model.footerLinks.length > 0 && (
+        <nav aria-label="Pie de página" class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {model.footerLinks.map((link) => (
+            <a href={link.href} class="hover:text-white hover:underline">
+              {link.text}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+</footer>
+
+<aside class="asinn-contact" aria-label="Canales de contacto rápido">
+  <a class="asinn-messenger" href="https://m.me/asinnfirmajuridica" target="_blank" rel="noopener noreferrer" aria-label="Contactar por Messenger">
+    <span>Messenger</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.8 7.2V22l3.5-1.9c.9.3 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2Zm1 12.4-2.5-2.7-4.8 2.7 5.3-5.6 2.6 2.7 4.7-2.7-5.3 5.6Z"/></svg>
+  </a>
+  <a class="asinn-whatsapp" href="https://wa.me/524492588768?text=Hola%20ASINN.%20Quisiera%20informaci%C3%B3n%20sobre%20sus%20recursos%20y%20servicios%20jur%C3%ADdicos." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <span>WhatsApp</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.5-1.4A9.9 9.9 0 1 0 12 2Zm0 17.8a7.8 7.8 0 0 1-4-1.1l-.4-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 19.8Zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.5 6.5 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.2-.4c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.6 4.1 3.6l1.4.5c.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+  </a>
+</aside>
+<style>
+  .asinn-contact { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30; display: grid; gap: 11px; }
+  .asinn-contact a { position: relative; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: white; box-shadow: 0 12px 28px #0f274733; transition: transform .2s; }
+  .asinn-contact svg { width: 29px; height: 29px; }
+  .asinn-contact a:hover { transform: translateY(-2px); }
+  .asinn-contact span { position: absolute; right: calc(100% + 10px); background: #0b1a2d; color: white; padding: 6px 10px; border-radius: 9px; font-size: 12px; opacity: 0; pointer-events: none; }
+  .asinn-contact a:hover span,.asinn-contact a:focus-visible span { opacity: 1; }
+  .asinn-messenger { background: #0866ff; }
+  .asinn-whatsapp { background: #168344; }
+  @media (max-width: 639px) { .asinn-contact { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); gap: 8px; } .asinn-contact a { width: 46px; height: 46px; } .asinn-contact svg { width: 24px; height: 24px; } footer { padding-bottom: 104px; } }
+  @media (prefers-reduced-motion: reduce) { .asinn-contact a { transition: none; } }
+</style>
