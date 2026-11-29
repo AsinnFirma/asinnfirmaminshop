@@ -25,8 +25,8 @@ const firstReady = methods.find(ready);
 const methodRows = methods.map((m) => ({ m, ready: ready(m), primary: m === firstReady }));
 const METHOD: Record<string, { label: string; hint: string; setupHint: string }> = {
   stripe: { label: 'Pagar con tarjeta', hint: 'Visa, Mastercard, Apple Pay y más', setupHint: 'Configurar pagos con tarjeta' },
-  lightning: { label: 'Pagar con Lightning ⚡', hint: 'Instant — from any Lightning wallet', setupHint: 'Set up Lightning' },
-  opennode: { label: 'Pagar con Bitcoin', hint: 'On-chain or Lightning (OpenNode)', setupHint: 'Set up OpenNode' },
+  lightning: { label: 'Pagar con Lightning ⚡', hint: 'Instantáneo, desde cualquier cartera Lightning', setupHint: 'Configurar Lightning' },
+  opennode: { label: 'Pagar con Bitcoin', hint: 'En cadena o Lightning (OpenNode)', setupHint: 'Configurar OpenNode' },
   demo: { label: 'Compra de demostración', hint: 'Simulación: registra un pedido de prueba sin cobro', setupHint: '' },
 };
 
@@ -54,7 +54,7 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
 ---
 
 <Layout title="Carrito">
-  <h1 class="mb-10 font-serif text-4xl tracking-tight">Tu carrito</h1>
+  <h1 class="mb-10 font-sans text-3xl font-extrabold tracking-tight sm:text-4xl">Tu carrito</h1>
 
   {
     error && (
@@ -109,7 +109,7 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
                     </span>
                   ) : l.qty > l.availableStock ? (
                     <span class="mt-1 block text-xs text-amber-700">
-                      Only {l.availableStock} available
+                      Solo {l.availableStock} disponibles
                     </span>
                   ) : null}
                 </span>
@@ -222,7 +222,7 @@ const shopHref = catalogPath(Astro.locals.settings?.homePage);
                   >
                     <span>
                       <span class="block text-sm font-medium">{METHOD[m]?.label ?? m}</span>
-                      <span class="block text-xs">{METHOD[m]?.setupHint ?? 'Set up'}</span>
+                      <span class="block text-xs">{METHOD[m]?.setupHint ?? 'Configurar'}</span>
                     </span>
                     <span aria-hidden="true">&rarr;</span>
                   </a>

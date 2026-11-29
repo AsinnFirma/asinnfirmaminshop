@@ -66,8 +66,8 @@ const fillerCards = fillers.map((product) => buildProductCard(product, cardOptio
 <Layout title={q ? `Buscar: ${q}` : 'Buscar'}>
   <div class="mb-8">
     <p class="text-xs uppercase tracking-[0.25em] text-muted">Buscar</p>
-    <h1 class="mt-2 font-serif text-4xl tracking-tight sm:text-5xl">
-      {q ? q : 'Find something'}
+    <h1 class="mt-2 font-sans text-3xl font-extrabold tracking-tight sm:text-5xl">
+      {q ? q : 'Encuentra recursos y servicios'}
     </h1>
   </div>
 
@@ -76,8 +76,8 @@ const fillerCards = fillers.map((product) => buildProductCard(product, cardOptio
       type="search"
       name="q"
       value={q}
-      placeholder="Buscar productos…"
-      aria-label="Buscar productos"
+      placeholder="Buscar recursos y servicios…"
+      aria-label="Buscar recursos y servicios"
       autofocus={!q}
       class="w-full border-0 border-b border-line bg-transparent px-1 py-2 text-base transition-colors focus:border-brand focus:outline-none"
     />
@@ -87,19 +87,19 @@ const fillerCards = fillers.map((product) => buildProductCard(product, cardOptio
     q &&
       (autoCorrected ? (
         <p class="mb-8 text-sm text-muted">
-          No matches for “{q}” — showing results for{' '}
+          Sin coincidencias para “{q}” — mostrando resultados para{' '}
           <strong class="font-medium text-ink">{suggestion}</strong>.
         </p>
       ) : products.length > 0 ? (
         <p class="mb-8 text-xs uppercase tracking-widest text-muted">
-          {total} result{total === 1 ? '' : 's'} for “{q}”
+          {total} resultado{total === 1 ? '' : 's'} para “{q}”
         </p>
       ) : null)
   }
 
   {
     products.length > 0 && (
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
+      <ul class="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 lg:grid-cols-3">
         {cards.map((card, i) => (
           <ProductCard card={card} index={i} />
         ))}
@@ -113,7 +113,7 @@ const fillerCards = fillers.map((product) => buildProductCard(product, cardOptio
         <p class="mb-8 mt-16 text-xs uppercase tracking-widest text-muted">
           Más de estas categorías
         </p>
-        <ul class="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
+        <ul class="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 lg:grid-cols-3">
           {fillerCards.map((card, i) => (
             <ProductCard card={card} index={i} />
           ))}
@@ -124,7 +124,7 @@ const fillerCards = fillers.map((product) => buildProductCard(product, cardOptio
 
   {
     q && products.length === 0 && (
-      <p class="text-muted">No products match “{q}”. Try a different word.</p>
+      <p class="text-muted">No encontramos recursos para “{q}”. Intenta con otra palabra o contacta con ASINN.</p>
     )
   }
 
