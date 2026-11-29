@@ -27,7 +27,7 @@ const { model, purchase } = Astro.props;
 const isControl360Demo = model.name === 'ASINN CONTROL 360 | Dashboard jurídico — demostración';
 ---
 
-{isControl360Demo ? <DemoProductShowcase model={model} /> : <>
+{isControl360Demo ? <DemoProductShowcase model={model} purchase={purchase} /> : <>
 <a href={model.backHref} class="text-xs uppercase tracking-widest text-faint hover:text-brand">
   &larr; Volver a recursos y servicios
 </a>
@@ -41,7 +41,7 @@ const isControl360Demo = model.name === 'ASINN CONTROL 360 | Dashboard jurídico
 }
 
 
-<div class="mt-6 grid gap-10 md:grid-cols-2 md:gap-16">
+<div class="mt-6 grid items-start gap-8 md:grid-cols-2 md:gap-12">
   <ProductGallery
     images={model.images}
     hero={model.heroImage}
@@ -90,7 +90,12 @@ const isControl360Demo = model.name === 'ASINN CONTROL 360 | Dashboard jurídico
       )
     }
 
-    <ProductPurchaseForm model={purchase} />
+    <div class="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-6" aria-label="Disponibilidad y compra">
+      <h2 class="text-sm font-semibold text-[#0f2747]">Disponibilidad y compra</h2>
+      <p class="mt-2 text-sm text-muted">Las opciones y la disponibilidad se gestionan directamente en nuestra tienda.</p>
+      <ProductPurchaseForm model={purchase} />
+      {!purchase.soldOut && !purchase.showAddToCart && !purchase.showBuyNow && <p class="mt-3 text-sm text-muted">Compra en línea no disponible por el momento.</p>}
+    </div>
 
     {/* Share — hidden until JS confirms the browser can share or copy. Uses the
         Web Share API (mobile/native sheet) with a clipboard-copy fallback. */}
