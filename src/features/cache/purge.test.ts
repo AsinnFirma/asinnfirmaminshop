@@ -32,12 +32,38 @@ describe('Workers cache purge', () => {
     ]);
   });
 
-  it('throws when both purge attempts fail', async () => {
+  it('logs both failures without rejecting an already committed write', async () => {
     const purge = vi.fn(async () => result(false));
-    await expect(purgeCacheTags(['catalog'], { purge })).rejects.toThrow(
-      'could not be invalidated',
-    );
-    expect(purge).toHaveBeenCalledTimes(2);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      await expect(purgeCacheTags(['catalog'], { purge })).resolves.toBeUndefined();
+      expect(purge).toHaveBeenCalledTimes(2);
+      expect(log).toHaveBeenCalledTimes(2);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it('skips content and stock purges when the runtime does not expose purge', async () => {
+    const unavailable = {} as CachePurger;
+    await expect(purgeCacheTags(['catalog'], unavailable)).resolves.toBeUndefined();
+    await expect(purgeStockProductCache(['prod_a'], unavailable)).resolves.toBeUndefined();
+  });
+
+  it('logs thrown purge errors without rejecting an already committed write', async () => {
+    const purge = vi.fn(async () => { throw new Error('runtime unavailable'); });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      await expect(purgeCacheTags(['catalog'], { purge })).resolves.toBeUndefined();
+      expect(purge).toHaveBeenCalledTimes(2);
+      expect(log).toHaveBeenCalledTimes(2);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it('still rejects an explicit deployment purge when the API is unavailable', async () => {
+    await expect(purgeEntireCache({} as CachePurger)).rejects.toThrow('could not be purged');
   });
 
   it('purges only the affected product tags', async () => {
