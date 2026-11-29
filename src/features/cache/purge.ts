@@ -21,14 +21,15 @@ function purgeFailure(
 /**
  * Invalidate low-frequency content mutations synchronously after their D1
  * write. A failed tag purge falls back to the whole entrypoint cache; if that
- * also fails, the handler fails rather than silently accepting stale content.
+ * also fails, log it without reporting an already committed D1 write as failed.
+ * Public responses have a bounded TTL; deployment purges remain strict.
  */
 export async function purgeCacheTags(
   tags: Iterable<string>,
   purger: CachePurger = cache,
 ): Promise<void> {
   const normalized = normalizeCacheTags(tags);
-  if (normalized.length === 0) return;
+  if (normalized.length === 0 || typeof purger?.purge !== 'function') return;
 
   try {
     const result = await purger.purge({ tags: normalized });
@@ -46,7 +47,9 @@ export async function purgeCacheTags(
     purgeFailure('everything', error instanceof Error ? error.message : String(error));
   }
 
-  throw new Error('The data was saved, but the Workers cache could not be invalidated.');
+  // The D1 write has already succeeded. Do not turn a cache failure into a
+  // misleading save error (and potentially trigger duplicate writes on retry).
+  return;
 }
 
 export function purgeProductCache(
@@ -60,6 +63,10 @@ export function purgeProductCache(
 export async function purgeEntireCache(
   purger: CachePurger = cache,
 ): Promise<void> {
+  if (typeof purger?.purge !== 'function') {
+    purgeFailure('everything', 'Workers cache purge API unavailable');
+    throw new Error('The Workers cache could not be purged.');
+  }
   try {
     const result = await purger.purge({ purgeEverything: true });
     if (result.success) return;
@@ -80,7 +87,7 @@ export async function purgeStockProductCache(
   purger: CachePurger = cache,
 ): Promise<void> {
   const tags = productCacheTags(productPublicIds);
-  if (tags.length === 0) return;
+  if (tags.length === 0 || typeof purger?.purge !== 'function') return;
 
   try {
     const result = await purger.purge({ tags });
