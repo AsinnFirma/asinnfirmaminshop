@@ -45,23 +45,23 @@ const shippingIssue = shippingFor(Astro.locals.settings).issue;
 const inventoryExceptionCount = await countUnresolvedInventoryExceptions(env.DB);
 
 const nav: { key: Section; label: string; href: string }[] = [
-  { key: 'dashboard', label: 'Dashboard', href: '/admin' },
-  { key: 'products', label: 'Products', href: '/admin/products' },
-  { key: 'orders', label: 'Orders', href: '/admin/orders' },
-  { key: 'customers', label: 'Customers', href: '/admin/customers' },
-  { key: 'categories', label: 'Categories', href: '/admin/categories' },
-  { key: 'pages', label: 'Pages', href: '/admin/pages' },
-  { key: 'navigation', label: 'Navigation', href: '/admin/navigation' },
-  { key: 'shipping', label: 'Shipping', href: '/admin/shipping' },
-  { key: 'media', label: 'Media', href: '/admin/media' },
-  { key: 'settings', label: 'Settings', href: '/admin/settings' },
+  { key: 'dashboard', label: 'Panel de control', href: '/admin' },
+  { key: 'products', label: 'Productos', href: '/admin/products' },
+  { key: 'orders', label: 'Pedidos', href: '/admin/orders' },
+  { key: 'customers', label: 'Clientes', href: '/admin/customers' },
+  { key: 'categories', label: 'Categorías', href: '/admin/categories' },
+  { key: 'pages', label: 'Páginas', href: '/admin/pages' },
+  { key: 'navigation', label: 'Navegación', href: '/admin/navigation' },
+  { key: 'shipping', label: 'Envíos', href: '/admin/shipping' },
+  { key: 'media', label: 'Multimedia', href: '/admin/media' },
+  { key: 'settings', label: 'Configuración', href: '/admin/settings' },
 ];
 // Label of the section we're on — shown in the collapsed mobile disclosure.
-const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
+const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menú';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -86,7 +86,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
           id="admin-nav"
           data-admin-nav-toggle
           class="peer sr-only"
-          aria-label="Toggle admin sections"
+          aria-label="Mostrar secciones administrativas"
         />
         <label
           for="admin-nav"
@@ -94,7 +94,7 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
           class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-md border border-line bg-white/60 px-4 py-3 transition hover:border-brand sm:hidden"
         >
           <span class="flex flex-col gap-0.5">
-            <span class="text-[0.625rem] uppercase tracking-[0.25em] text-gray-400">Admin</span>
+            <span class="text-[0.625rem] uppercase tracking-[0.25em] text-gray-400">Administración</span>
             <span class="font-serif text-lg leading-none tracking-tight text-gray-900">{currentLabel}</span>
           </span>
           <svg
@@ -135,8 +135,8 @@ const currentLabel = nav.find((n) => n.key === active)?.label ?? 'Menu';
         </nav>
 
         <div class="mt-4 flex gap-4 text-xs uppercase tracking-widest text-gray-400 sm:mt-8 sm:flex-col sm:gap-2">
-          <a href="/" class="hover:text-brand">&larr; View store</a>
-          {showLogout && <a href="/admin/logout" class="hover:text-brand">Log out</a>}
+          <a href="/" class="hover:text-brand">&larr; Ver tienda</a>
+          {showLogout && <a href="/admin/logout" class="hover:text-brand">Cerrar sesión</a>}
         </div>
       </aside>
 

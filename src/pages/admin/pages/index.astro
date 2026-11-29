@@ -16,14 +16,14 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 const formatDate = (iso: string) => dateFmt.format(new Date(`${iso.replace(' ', 'T')}Z`));
 ---
 
-<AdminLayout title="Pages" active="pages">
+<AdminLayout title="Páginas" active="pages">
   <div class="mb-8 flex items-center justify-between">
-    <h1 class="font-serif text-3xl tracking-tight">Pages</h1>
+    <h1 class="font-serif text-3xl tracking-tight">Páginas</h1>
     <a
       href="/admin/pages/new"
       class="rounded-md bg-brand px-4 py-2 text-xs font-medium uppercase tracking-wider text-white hover:bg-brand-hover"
     >
-      New page
+      Nueva página
     </a>
   </div>
 
@@ -42,11 +42,11 @@ const formatDate = (iso: string) => dateFmt.format(new Date(`${iso.replace(' ', 
         <table class="admin-table w-full text-left text-sm sm:min-w-[40rem]">
           <thead>
             <tr class="border-b border-line text-xs uppercase tracking-widest text-gray-400">
-              <th class="py-3 pr-4 font-normal">Title</th>
+              <th class="py-3 pr-4 font-normal">Título</th>
               <th class="py-3 pr-4 font-normal">URL</th>
-              <th class="py-3 pr-4 font-normal">Status</th>
-              <th class="py-3 pr-4 font-normal">Updated</th>
-              <th class="py-3 text-right font-normal">Actions</th>
+              <th class="py-3 pr-4 font-normal">Estado</th>
+              <th class="py-3 pr-4 font-normal">Actualizado</th>
+              <th class="py-3 text-right font-normal">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -58,14 +58,14 @@ const formatDate = (iso: string) => dateFmt.format(new Date(`${iso.replace(' ', 
                   </a>
                 </td>
                 <td data-label="URL" class="py-3 pr-4 text-gray-500">/pages/{page.slug}</td>
-                <td data-label="Status" class="py-3 pr-4">
+                <td data-label="Estado" class="py-3 pr-4">
                   {page.published ? (
-                    <span class="text-gray-600">Published</span>
+                    <span class="text-gray-600">Publicado</span>
                   ) : (
-                    <span class="text-gray-400">Draft</span>
+                    <span class="text-gray-400">Borrador</span>
                   )}
                 </td>
-                <td data-label="Updated" class="py-3 pr-4 text-gray-500">
+                <td data-label="Actualizado" class="py-3 pr-4 text-gray-500">
                   {formatDate(page.updated_at)}
                 </td>
                 <td class="py-3 text-right">
