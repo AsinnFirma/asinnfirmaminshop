@@ -1,0 +1,34 @@
+/* ASINN Firma Jurídica Estratégica — institutional theme */
+@theme {
+  --color-brand: #1457d7;
+  --color-brand-hover: #0f2747;
+  --color-ink: #142238;
+  --color-accent: #1457d7;
+  --color-paper: #ffffff;
+  --color-line: #dce3eb;
+  --color-surface: #f6f8fb;
+  --color-muted: #596879;
+  --color-faint: #596879;
+  --color-on-brand: #ffffff;
+  --font-sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+}
+:root {
+  --page-max: 77.5rem;
+  --page-pad-x: clamp(1rem, 3vw, 1.5rem);
+  --page-pad-y: clamp(1.5rem, 4vw, 3rem);
+  --prose-measure: 48rem;
+  --prose-leading: 1.68;
+  --prose-h1-size: 2.75rem;
+  --prose-h1-tracking: -.035em;
+  --prose-h2-size: 1.65rem;
+  --prose-h2-tracking: -.025em;
+  --prose-h3-size: 1.2rem;
+}
+@layer base {
+  body { line-height: 1.68; }
+  :focus-visible { outline: 3px solid #286cf4; outline-offset: 3px; }
+  h1,h2,h3 { color: #0f2747; }
+}
