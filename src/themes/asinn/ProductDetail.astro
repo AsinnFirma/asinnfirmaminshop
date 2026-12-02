@@ -24,10 +24,10 @@ interface Props {
 }
 
 const { model, purchase } = Astro.props;
-const isControl360Demo = model.name === 'ASINN CONTROL 360 | Dashboard jurídico — demostración';
+const isControl360 = model.id === 'prod_asn360dem0';
 ---
 
-{isControl360Demo ? <DemoProductShowcase model={model} purchase={purchase} /> : <>
+{isControl360 ? <DemoProductShowcase model={model} purchase={purchase} /> : <>
 <a href={model.backHref} class="text-xs uppercase tracking-widest text-faint hover:text-brand">
   &larr; Volver a recursos y servicios
 </a>
