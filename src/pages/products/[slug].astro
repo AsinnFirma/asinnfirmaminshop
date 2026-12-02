@@ -21,6 +21,9 @@ const loaded = await loadProductDetail(env.DB, {
 // Status, metadata, JSON-LD, and cache tagging stay with the route: none of
 // them is a presentation decision, and all of them are easy to break silently.
 if (loaded.status === 'not_found') {
+  if (Astro.params.slug === 'asinn-control-360-demo') {
+    return Astro.redirect('/products/asinn-control-360', 301);
+  }
   return new Response('Not found', { status: 404 });
 }
 
