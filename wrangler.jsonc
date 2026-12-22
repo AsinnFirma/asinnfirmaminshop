@@ -43,7 +43,9 @@
 	},
 	// Native Workers rate limiting. Namespace ids are account-scoped; keys also
 	// include the hostname so multiple stores can safely share these namespaces.
+	"send_email": [{"name":"PORTAL_MAIL"}],
 	"ratelimits": [
+		{"name":"PORTAL_LIMIT","namespace_id":"10497","simple":{"limit":4,"period":60}},
 		{
 			"name": "AUTH_RATE_LIMITER",
 			"namespace_id": "10001",

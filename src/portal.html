@@ -1,0 +1,855 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASINN FIRMA JURÍDICA | Defensa, amparo y pago de honorarios</title>
+<meta name="description" content="Defensa estratégica, impugnación y amparo en Aguascalientes. Solicite la revisión de su asunto o consulte su referencia de honorarios.">
+<link rel="icon" href="/asinn-logo.webp">
+  <style>
+    :root {
+      --white: #ffffff;
+      --paper: #f6f8fb;
+      --paper-2: #eef3f8;
+      --ink: #142238;
+      --ink-2: #243750;
+      --muted: #596879;
+      --line: #dce3eb;
+      --navy: #0f2747;
+      --navy-2: #18385f;
+      --navy-3: #23476f;
+      --blue: #286cf4;
+      --blue-2: #1457d7;
+      --blue-soft: #eaf1ff;
+      --shadow: 0 18px 60px rgba(15, 39, 71, .09);
+      --shadow-strong: 0 28px 90px rgba(15, 39, 71, .16);
+      --radius: 28px;
+      --radius-sm: 18px;
+      --max: 1240px;
+      --header: 86px;
+      --sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.menu-open { overflow: hidden; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: rgba(40,108,244,.18); color: var(--navy); }
+    :focus-visible { outline: 3px solid rgba(40,108,244,.34); outline-offset: 3px; }
+
+    .container { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .section { padding: 104px 0; }
+    .section-soft { background: var(--paper); }
+    .section-dark { background: linear-gradient(145deg, #0d223e 0%, #132f53 100%); color: var(--white); }
+    .section-ink { background: #0b1a2d; color: var(--white); }
+
+    .skip-link {
+      position: fixed; left: 16px; top: -60px; z-index: 3000;
+      padding: 10px 14px; border-radius: 10px; background: white; color: var(--navy);
+      border: 1px solid var(--line); text-decoration: none; transition: top .2s ease;
+    }
+    .skip-link:focus { top: 14px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 11px;
+      margin-bottom: 17px; color: var(--navy);
+      font-size: .83rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 36px; height: 2px; border-radius: 99px; background: var(--blue); }
+    .section-dark .eyebrow, .section-ink .eyebrow { color: #e6edfa; }
+    .section-dark .eyebrow::before, .section-ink .eyebrow::before { background: #7fa5ff; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { color: var(--navy); letter-spacing: -.035em; }
+    h1 { font-size: clamp(3rem, 6.65vw, 6.25rem); line-height: .94; margin-bottom: 27px; font-weight: 780; }
+    h2 { font-size: clamp(2rem, 4.05vw, 4.05rem); line-height: 1.05; margin-bottom: 21px; font-weight: 760; }
+    h3 { font-size: 1.2rem; line-height: 1.26; margin-bottom: 11px; }
+    .section-dark h2, .section-dark h3, .section-ink h2, .section-ink h3 { color: white; }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
+    .lead { max-width: 820px; color: var(--muted); font-size: 1.11rem; }
+    .section-dark .lead, .section-ink .lead { color: #d2dced; }
+    .muted { color: var(--muted); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 1500; min-height: var(--header);
+      background: rgba(255,255,255,.91); border-bottom: 1px solid rgba(15,39,71,.08);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+    .nav-shell { min-height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: block; text-decoration: none; min-width: 0; }
+    .brand img { width: clamp(190px, 22vw, 290px); height: auto; }
+
+    .main-nav ul { display: flex; align-items: center; gap: 20px; list-style: none; padding: 0; margin: 0; }
+    .main-nav a { color: #3f4d60; font-size: .88rem; font-weight: 800; text-decoration: none; transition: color .2s ease; }
+    .main-nav a:hover { color: var(--blue); }
+    .main-nav .nav-cta { padding: 11px 17px; border-radius: 999px; background: var(--blue); color: white; }
+    .main-nav .nav-cta:hover { color: white; background: var(--blue-2); }
+
+    .menu-toggle {
+      display: none; width: 48px; height: 48px; border: 1px solid var(--line); background: white;
+      border-radius: 14px; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+    }
+    .menu-toggle span { width: 20px; height: 2px; background: var(--navy); border-radius: 99px; transition: .2s ease; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; padding: 12px 21px; border-radius: 999px; text-decoration: none;
+      border: 1px solid transparent; font-size: .9rem; font-weight: 900;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 12px 28px rgba(40,108,244,.18); }
+    .btn-primary:hover { background: var(--blue-2); box-shadow: 0 15px 34px rgba(40,108,244,.24); }
+    .btn-secondary { background: white; color: var(--navy); border-color: var(--line); }
+    .btn-secondary:hover { background: #f9fbfe; }
+    .btn-light { background: white; color: var(--navy); }
+    .btn-outline { color: white; border-color: rgba(255,255,255,.28); background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: calc(100svh - var(--header));
+      display: flex; align-items: center; padding: 70px 0 76px;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(40,108,244,.13), transparent 25%),
+        radial-gradient(circle at 20% 100%, rgba(15,39,71,.05), transparent 31%),
+        linear-gradient(180deg, #fff 0%, #fbfcfe 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -245px; top: 110px; width: 620px; height: 620px;
+      border: 1px solid rgba(40,108,244,.16); border-radius: 50%; pointer-events: none;
+    }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: 76px; align-items: center; }
+    .hero-copy { max-width: 760px; }
+    .hero h1 span { display: block; }
+    .hero h1 .serif { color: var(--navy-2); }
+    .hero-lead { max-width: 735px; margin-bottom: 28px; color: #5d6978; font-size: 1.14rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; color: #526174; font-size: .88rem; font-weight: 720; }
+    .hero-note::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 6px rgba(40,108,244,.10); }
+
+    .hero-panel {
+      position: relative; min-height: 610px; border-radius: 34px; overflow: hidden;
+      background: linear-gradient(148deg, #122c4e 0%, #173b67 56%, #10243f 100%);
+      box-shadow: var(--shadow-strong); padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hero-panel::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, transparent 0 38%, rgba(255,255,255,.055) 38% 38.2%, transparent 38.2% 100%),
+        radial-gradient(circle at 78% 8%, rgba(75,132,255,.38), transparent 23%);
+      pointer-events: none;
+    }
+    .hero-logo-box {
+      position: relative; z-index: 1; background: rgba(255,255,255,.98); border-radius: 26px; padding: 22px;
+      box-shadow: 0 18px 42px rgba(0,0,0,.16); border: 1px solid rgba(255,255,255,.22);
+    }
+    .hero-logo-box img { width: 100%; height: auto; }
+    .hero-panel-copy { position: relative; z-index: 1; display: grid; gap: 14px; }
+    .hero-panel-title { color: white; font-size: 1.65rem; line-height: 1.18; font-weight: 780; letter-spacing: -.03em; }
+    .hero-panel p { color: #d8e2f1; margin-bottom: 0; }
+    .hero-panel-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .hero-panel-tags span { padding: 9px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; background: rgba(255,255,255,.07); color: #eef4ff; font-size: .84rem; font-weight: 800; }
+
+    .principle-strip { padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; }
+    .principle-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .principle-row div { background: white; padding: 20px 18px; color: var(--navy); font-weight: 850; font-size: .9rem; text-align: center; }
+
+    .split-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 78px; align-items: start; }
+    .sticky { position: sticky; top: calc(var(--header) + 30px); }
+    .big-statement { font-family: var(--serif); font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.34; color: var(--navy); }
+
+    .situation-list { border-top: 1px solid var(--line); }
+    .situation {
+      display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+      padding: 28px 0; border-bottom: 1px solid var(--line);
+    }
+    .situation h3 { margin-bottom: 7px; font-size: 1.25rem; }
+    .situation p { margin-bottom: 0; color: var(--muted); }
+    .situation-mark { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-soft); display: grid; place-items: center; color: var(--blue); font-size: 1.12rem; font-weight: 900; }
+
+    .section-head { max-width: 900px; margin-bottom: 44px; }
+    .core-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .core-card {
+      position: relative; min-height: 300px; padding: 30px; border-radius: 26px; background: white;
+      border: 1px solid rgba(15,39,71,.09); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .core-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), #7da2ff); }
+    .core-card .dot { width: 50px; height: 50px; margin-bottom: 22px; border-radius: 16px; background: var(--blue-soft); position: relative; }
+    .core-card .dot::after { content: ""; position: absolute; inset: 17px; border-radius: 50%; background: var(--blue); }
+    .core-card h3 { font-size: 1.28rem; }
+    .core-card p { color: var(--muted); margin-bottom: 0; }
+
+    .defense-banner {
+      display: grid; grid-template-columns: .9fr 1.1fr; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-strong);
+      background: var(--navy); color: white;
+    }
+    .defense-banner-copy { padding: 62px; }
+    .defense-banner-copy h2 { color: white; }
+    .defense-banner-copy p { color: #d5dfed; }
+    .defense-banner-side { padding: 46px; background: linear-gradient(145deg, #173a65, #0e2441); display: flex; align-items: center; }
+    .defense-banner-side ul { margin: 0; padding: 0; list-style: none; width: 100%; }
+    .defense-banner-side li { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.13); color: #f0f5ff; font-weight: 800; }
+    .defense-banner-side li:last-child { border-bottom: 0; }
+
+    .resource-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
+    .resource-list { border-top: 1px solid var(--line); }
+    .resource-item { padding: 21px 0; border-bottom: 1px solid var(--line); }
+    .resource-item strong { display: block; color: var(--navy); margin-bottom: 4px; }
+    .resource-item span { color: var(--muted); font-size: .96rem; }
+    .resource-note { margin-top: 20px; padding: 22px; border-radius: 18px; background: var(--blue-soft); color: var(--navy-2); font-size: .96rem; }
+
+    .amparo-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 0; min-height: 620px; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-strong); }
+    .amparo-copy { padding: 68px; background: var(--navy); color: white; display: flex; flex-direction: column; justify-content: center; }
+    .amparo-copy h2, .amparo-copy h3 { color: white; }
+    .amparo-copy p { color: #d4deed; }
+    .amparo-side { padding: 50px; background: linear-gradient(150deg, #edf3fb, #ffffff); display: flex; flex-direction: column; justify-content: center; }
+    .amparo-side h3 { font-size: 1.35rem; }
+    .amparo-points { display: grid; gap: 13px; margin-top: 22px; }
+    .amparo-point { padding: 16px 18px; background: white; border: 1px solid var(--line); border-radius: 17px; color: var(--ink-2); font-weight: 760; box-shadow: 0 8px 24px rgba(15,39,71,.05); }
+
+    .omission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .omission-card { padding: 30px; border-radius: 24px; border: 1px solid var(--line); background: white; }
+    .omission-card h3 { font-size: 1.28rem; }
+    .omission-card p { color: var(--muted); }
+    .omission-card ul { margin: 16px 0 0; padding-left: 18px; color: var(--muted); }
+    .omission-card li { margin-bottom: 9px; }
+
+    .fiscal-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .fiscal-copy, .fiscal-list { padding: 34px; border-radius: 26px; }
+    .fiscal-copy { background: var(--navy); color: white; }
+    .fiscal-copy h2, .fiscal-copy h3 { color: white; }
+    .fiscal-copy p { color: #d5dfed; }
+    .fiscal-list { background: white; border: 1px solid var(--line); }
+    .fiscal-list ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); }
+    .fiscal-list li { margin-bottom: 10px; }
+
+    .file-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .file-visual {
+      min-height: 560px; border-radius: 30px; background: linear-gradient(145deg, #102845, #1d416b); padding: 34px;
+      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-strong); color: white;
+    }
+    .file-visual .file-title { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; }
+    .file-stack { display: grid; gap: 11px; }
+    .file-stack span { display: block; padding: 14px 16px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); border-radius: 15px; color: #edf4ff; font-size: .94rem; font-weight: 780; }
+    .file-copy ul { padding-left: 18px; color: var(--muted); }
+    .file-copy li { margin-bottom: 10px; }
+
+    .review-band { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; padding: 40px 42px; border-radius: 26px; background: var(--blue-soft); }
+    .review-band h3 { font-size: 1.55rem; margin-bottom: 9px; }
+    .review-band p { margin-bottom: 0; color: #55647a; }
+
+    .execution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .execution-card { padding: 28px; border-radius: 24px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+    .execution-card p { color: #cfdaea; margin-bottom: 0; }
+
+    .context-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .context { min-height: 190px; padding: 27px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; }
+    .context h3 { font-size: 1.1rem; }
+    .context p { color: var(--muted); font-size: .96rem; margin-bottom: 0; }
+
+    .knowledge-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 54px; }
+    .knowledge-list { border-top: 1px solid var(--line); }
+    .knowledge-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .knowledge-item span { display: block; margin-bottom: 6px; color: var(--blue); font-size: .8rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .knowledge-item h3 { margin-bottom: 6px; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; }
+    .knowledge-item p { color: var(--muted); font-size: .95rem; margin-bottom: 0; }
+    .knowledge-box { align-self: start; padding: 36px; border-radius: 24px; background: var(--paper); border-top: 4px solid var(--blue); }
+    .knowledge-box h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; }
+    .knowledge-box p { color: var(--muted); }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .faq-item { padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 8px 25px rgba(15,39,71,.04); }
+    .faq-item h3 { font-size: 1.06rem; }
+    .faq-item p { color: var(--muted); margin-bottom: 0; }
+
+    .contact-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 68px; align-items: start; }
+    .contact-intro { max-width: 650px; padding-top: 8px; }
+    .contact-intro p:not(.lead) { color: #e0e8f4; font-size: 1rem; }
+    .contact-intro-note { margin-top: 26px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: rgba(255,255,255,.055); color: #dce6f4; font-size: .94rem; line-height: 1.65; }
+
+    .contact-form { background: white; color: var(--ink); padding: 36px; border-radius: 26px; box-shadow: 0 22px 60px rgba(0,0,0,.16); }
+    .contact-form h3 { font-family: var(--serif); font-size: 1.72rem; font-weight: 400; }
+    .form-note { color: #596879; font-size: .94rem; line-height: 1.62; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 7px; color: var(--navy); font-size: .84rem; font-weight: 900; }
+    .field input, .field textarea, .field select { width: 100%; padding: 13px 14px; border: 1px solid #cfd8e4; border-radius: 11px; background: white; color: var(--ink); outline: none; font-size: .96rem; }
+    .field textarea { min-height: 135px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(40,108,244,.10); }
+    .contact-form .btn { width: 100%; }
+    .privacy-mini { margin: 14px 0 0; color: #647184; font-size: .82rem; line-height: 1.62; }
+    .form-status { min-height: 22px; margin: 12px 0 0; color: var(--navy); font-size: .88rem; font-weight: 800; }
+
+    .contact-hub-section { padding: 92px 0 104px; background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%); }
+    .contact-hub-shell { display: grid; grid-template-columns: .94fr 1.06fr; gap: 24px; align-items: stretch; }
+    .contact-hub-card, .map-card { border: 1px solid var(--line); border-radius: 30px; background: white; box-shadow: var(--shadow); overflow: hidden; }
+    .contact-hub-card { padding: 40px; }
+    .contact-hub-card h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); margin-bottom: 16px; }
+    .contact-hub-copy { color: var(--muted); font-size: 1rem; max-width: 650px; }
+
+    .direct-contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 26px; }
+    .direct-contact { display: flex; gap: 12px; align-items: center; min-height: 76px; padding: 14px 15px; border: 1px solid #e0e6ee; border-radius: 18px; background: #fbfcfe; text-decoration: none; color: var(--ink); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .direct-contact:hover { transform: translateY(-2px); border-color: #bfd0e8; box-shadow: 0 10px 24px rgba(15,39,71,.07); }
+    .direct-contact .icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 13px; color: white; }
+    .direct-contact .icon svg { width: 22px; height: 22px; }
+    .direct-contact strong { display: block; color: var(--navy); font-size: .9rem; margin-bottom: 2px; }
+    .direct-contact span { display: block; color: #596879; font-size: .88rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .contact-whatsapp .icon { background: #25D366; }
+    .contact-email .icon { background: #286cf4; }
+    .contact-web .icon { background: #0f2747; }
+    .contact-location .icon { background: #E94235; }
+
+    .social-heading { margin: 32px 0 14px; color: var(--navy); font-size: 1rem; font-weight: 900; letter-spacing: .02em; }
+    .social-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; }
+    .social-card { min-height: 86px; padding: 14px; border-radius: 18px; text-decoration: none; color: white; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-shadow: 0 10px 24px rgba(15,39,71,.09); transition: transform .2s ease, box-shadow .2s ease; }
+    .social-card:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(15,39,71,.15); }
+    .social-card .social-icon { width: 30px; height: 30px; display: grid; place-items: center; }
+    .social-card svg { width: 27px; height: 27px; }
+    .social-card strong { color: inherit; font-size: .89rem; letter-spacing: -.01em; }
+    .social-facebook { background: #1877F2; }
+    .social-instagram { background: linear-gradient(135deg, #833AB4 0%, #C13584 42%, #E1306C 68%, #F77737 100%); }
+    .social-whatsapp { background: #25D366; }
+    .social-messenger { background: linear-gradient(135deg, #00B2FF 0%, #006AFF 52%, #7B2CFF 100%); }
+    .social-threads { background: #111111; }
+    .social-beacons { background: linear-gradient(135deg, #111827 0%, #29364f 100%); }
+
+    .map-card { display: flex; flex-direction: column; min-height: 100%; }
+    .map-head { padding: 28px 30px 22px; border-bottom: 1px solid var(--line); }
+    .map-head .eyebrow { margin-bottom: 10px; }
+    .map-head h3 { font-size: 1.46rem; margin-bottom: 8px; }
+    .map-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .map-frame { flex: 1; min-height: 455px; background: var(--paper); }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 455px; border: 0; display: block; }
+    .map-actions { display: flex; gap: 10px; padding: 18px 20px 20px; border-top: 1px solid var(--line); background: white; }
+    .map-actions .btn { min-height: 46px; padding: 10px 17px; font-size: .86rem; }
+
+    .floating-contact { position: fixed; right: 20px; bottom: 20px; z-index: 1400; display: grid; gap: 11px; }
+    .float-btn { position: relative; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: white; text-decoration: none; box-shadow: 0 16px 36px rgba(0,0,0,.20); transition: transform .2s ease, box-shadow .2s ease; }
+    .float-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 19px 40px rgba(0,0,0,.25); }
+    .float-btn svg { width: 29px; height: 29px; }
+    .float-whatsapp { background: #25D366; }
+    .float-messenger { background: #0866FF; }
+    .float-label { position: absolute; right: 70px; white-space: nowrap; padding: 7px 10px; border-radius: 9px; background: #0b1a2d; color: white; font-size: .8rem; font-weight: 800; opacity: 0; pointer-events: none; transform: translateX(5px); transition: .2s ease; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .float-btn:hover .float-label, .float-btn:focus-visible .float-label { opacity: 1; transform: none; }
+
+    .footer-social { display: flex; flex-wrap: wrap; gap: 12px; }
+    .footer-social a { color: #c8d4e5; text-decoration: none; font-weight: 800; }
+    .footer-social a:hover { color: white; }
+
+    .back-top { position: fixed; right: 22px; bottom: 166px; width: 46px; height: 46px; border-radius: 50%; background: white; color: var(--navy); border: 1px solid var(--line); display: grid; place-items: center; box-shadow: var(--shadow); text-decoration: none; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; z-index: 1200; }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 1080px) {
+      .main-nav ul { gap: 14px; }
+      .hero-grid, .split-grid, .resource-grid, .file-grid, .knowledge-grid, .contact-grid { gap: 48px; }
+      .core-grid, .execution-grid { grid-template-columns: repeat(2,1fr); }
+      .principle-row { grid-template-columns: repeat(3,1fr); }
+      .context-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 1080px) and (min-width: 881px) {
+      .social-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .direct-contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 880px) {
+      :root { --header: 76px; }
+      .container { width: min(calc(100% - 32px), var(--max)); }
+      .menu-toggle { display: flex; }
+      .main-nav { position: absolute; left: 14px; right: 14px; top: calc(var(--header) + 8px); display: none; padding: 16px; border-radius: 22px; background: rgba(255,255,255,.99); border: 1px solid var(--line); box-shadow: var(--shadow); }
+      .main-nav.open { display: block; }
+      .main-nav ul { flex-direction: column; align-items: stretch; gap: 5px; }
+      .main-nav a { display: block; padding: 10px 8px; }
+      .main-nav .nav-cta { text-align: center; margin-top: 4px; }
+
+      .hero { min-height: auto; padding-top: 44px; }
+      .hero-grid, .split-grid, .resource-grid, .amparo-grid, .fiscal-panel, .file-grid, .knowledge-grid, .contact-grid, .defense-banner, .contact-hub-shell { grid-template-columns: 1fr; }
+      .map-frame, .map-frame iframe { min-height: 360px; }
+      .sticky { position: static; }
+      .hero-panel { min-height: 520px; }
+      .defense-banner-copy, .amparo-copy { padding: 48px 34px; }
+      .defense-banner-side, .amparo-side { padding: 36px 34px; }
+      .omission-grid, .faq-grid { grid-template-columns: 1fr; }
+      .section { padding: 82px 0; }
+    }
+
+    @media (max-width: 620px) {
+      .brand img { width: 180px; }
+      .hero h1 { font-size: 3.15rem; }
+      h2 { font-size: 2.3rem; }
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .hero-panel { min-height: 460px; padding: 18px; }
+      .hero-logo-box { padding: 15px; }
+      .principle-row { grid-template-columns: 1fr; }
+      .core-grid, .execution-grid, .context-grid { grid-template-columns: 1fr; }
+      .review-band { grid-template-columns: 1fr; padding: 30px; }
+      .review-band .btn { width: 100%; }
+      .disclaimer-grid { grid-template-columns: 1fr; }
+      .footer-grid { flex-direction: column; align-items: flex-start; }
+      .footer-logo { width: 205px; }
+      .contact-hub-card { padding: 28px; }
+      .direct-contact-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .map-head { padding: 24px 24px 18px; }
+      .map-actions { flex-direction: column; }
+      .floating-contact { right: 14px; bottom: 14px; gap: 9px; }
+      .float-btn { width: 54px; height: 54px; }
+      .float-label { display: none; }
+      .back-top { right: 18px; bottom: 145px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+.reveal{opacity:1;transform:none}
+.brand img{max-width:205px}
+a.situation{text-decoration:none;color:inherit}
+a.situation:hover h3,a.situation:focus-visible h3{color:var(--blue)}
+#pagos{background:linear-gradient(115deg,#eff5ff,#f7faff);border-block:1px solid #dbe6fa}
+#pagos .contact-form{box-shadow:var(--shadow);border:1px solid #d5e2f7}
+#pagos h3{color:var(--navy);margin:0 0 18px}
+#pagos small,form small{display:block;color:#475870;line-height:1.5;margin:12px 0}
+#pagos a:not(.btn){color:#144fb5}
+[hidden]{display:none!important}button{cursor:pointer}button:disabled{opacity:.65}
+output{display:block;line-height:1.5;font-weight:600;margin-top:12px;overflow-wrap:anywhere}
+#importe{display:block;font-size:1.65rem;line-height:1.25;color:var(--navy)}
+.contact-form{min-width:0}.field textarea{min-height:95px}
+footer{padding:26px 0;background:var(--navy);color:white;font-size:.85rem}
+footer .container{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a{color:white}
+:focus-visible{outline:3px solid #518eff;outline-offset:4px}
+@media(max-width:1080px){.main-nav ul{gap:9px}.main-nav a{font-size:.81rem}.brand img{max-width:165px}}
+@media(max-width:620px){.contact-form{padding:22px 18px}.field input,.field textarea{font-size:16px}.hero-grid>* , .contact-grid>*{min-width:0}.floating-contact{right:8px;bottom:12px}.float-btn,.back-top{width:40px;height:40px}.back-top{right:8px;bottom:116px}body:has(form:focus-within) :is(.floating-contact,.back-top){visibility:hidden}footer{padding-bottom:155px}.contact-form .btn{padding-inline:12px}.social-grid{grid-template-columns:1fr 1fr}}
+</style></head><body id="top">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" aria-label="ASINN FIRMA JURÍDICA, inicio">
+        <img src="/asinn-logo.webp" alt="ASINN FIRMA JURÍDICA">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#situaciones">Situaciones</a></li>
+          <li><a href="#defensa">Defensa</a></li>
+          <li><a href="#impugnacion">Impugnación</a></li>
+          <li><a href="#amparo">Amparo</a></li>
+          <li><a href="#expediente">Expediente</a></li>
+          <li><a href="#contacto">Contacto</a></li><li><a class="nav-cta" href="#pagos">Pagar honorarios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">ASINN FIRMA JURÍDICA</span>
+          <h1>
+            <span>El Derecho</span>
+            <span class="serif">requiere estrategia.</span>
+          </h1>
+          <p class="hero-lead">No todos los problemas jurídicos comienzan con una demanda, ni todas las soluciones dependen de una sola materia. ASINN FIRMA JURÍDICA parte de los hechos, los documentos y el estado real del expediente para identificar qué está en juego, qué medio de defensa existe y qué estrategia procesal conviene desarrollar.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Analizar mi situación <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#defensa">Conocer el enfoque de defensa</a><a href="#pagos" class="btn btn-secondary">Pagar honorarios</a>
+          </div>
+          <div class="hero-note">Litigio estratégico · Medios de defensa · Amparo · Impugnación · Ejecución</div>
+        </div>
+
+        <div class="hero-panel reveal" aria-label="Presentación institucional de ASINN FIRMA JURÍDICA">
+          <div class="hero-logo-box">
+            <img src="/asinn-logo.webp" alt="Logotipo oficial de ASINN FIRMA JURÍDICA">
+          </div>
+          <div class="hero-panel-copy">
+            <div class="hero-panel-title">Primero entendemos el asunto. Después definimos la defensa.</div>
+            <p>La materia jurídica ubica el contexto. La estrategia exige además revisar actos, omisiones, resoluciones, plazos, documentos, recursos disponibles y efectos buscados.</p>
+            <div class="hero-panel-tags" aria-label="Ejes de trabajo">
+              <span>Litigio</span><span>Recursos</span><span>Amparo</span><span>Control constitucional</span><span>Ejecución</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="principle-strip" aria-label="Metodología ASINN FIRMA JURÍDICA">
+      <div class="container principle-row">
+        <div>Hechos y documentos</div>
+        <div>Análisis del expediente</div>
+        <div>Medio de defensa</div>
+        <div>Estrategia procesal</div>
+        <div>Ejecución y seguimiento</div>
+      </div>
+    </div>
+
+    <section class="section" id="situaciones">
+      <div class="container split-grid">
+        <div class="sticky reveal">
+          <span class="eyebrow">Qué está ocurriendo</span>
+          <h2>La puerta de entrada no es la materia. Es el problema.</h2>
+          <p class="big-statement">Un asunto puede involucrar más de una disciplina jurídica. Lo importante es identificar qué ocurrió, qué consecuencias produce y qué actuación puede modificar ese escenario.</p>
+        </div>
+
+        <div class="situation-list reveal">
+          <a class="situation" href="#defensa">
+            <div>
+              <h3>Una autoridad tomó una decisión</h3>
+              <p>Existe un acto, resolución, determinación, requerimiento o procedimiento que puede afectar derechos, patrimonio o posición procesal.</p>
+            </div>
+            <div class="situation-mark" aria-hidden="true">→</div>
+          </a>
+          <a class="situation" href="#expediente">
+            <div>
+              <h3>La autoridad no resuelve o el asunto no avanza</h3>
+              <p>Cuando existe inactividad, retraso u omisión, debe analizarse qué obligación de actuar existe y qué mecanismos pueden utilizarse para impulsar o combatir esa falta de respuesta.</p>
+            </div>
+            <div class="situation-mark" aria-hidden="true">→</div>
+          </a>
+          <a class="situation" href="#impugnacion">
+            <div>
+              <h3>Existe una resolución desfavorable</h3>
+              <p>Antes de asumir que un asunto terminó, se revisan la naturaleza de la resolución, su notificación, el plazo y los medios de impugnación que jurídicamente correspondan.</p>
+            </div>
+            <div class="situation-mark" aria-hidden="true">→</div>
+          </a>
+          <a class="situation" href="#defensa">
+            <div>
+              <h3>Existe una controversia que exige intervención</h3>
+              <p>El conflicto puede involucrar varios procedimientos y autoridades. La defensa debe coordinarse como un solo asunto.</p>
+            </div>
+            <div class="situation-mark" aria-hidden="true">→</div>
+          </a>
+          <a class="situation" href="#contacto">
+            <div>
+              <h3>Existe una obligación que no se cumplió</h3>
+              <p>Contratos, créditos, resoluciones, convenios u obligaciones patrimoniales pueden requerir demanda, defensa, ejecución u otras actuaciones según el caso.</p>
+            </div>
+            <div class="situation-mark" aria-hidden="true">→</div>
+          </a>
+          <a class="situation" href="#contacto">
+            <div>
+              <h3>Ya existe una resolución favorable, pero falta hacerla efectiva</h3>
+              <p>Obtener una sentencia, convenio o determinación favorable no siempre es el final. El cumplimiento y la ejecución pueden exigir una estrategia propia.</p>
+            </div>
+            <div class="situation-mark" aria-hidden="true">→</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="defensa">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Núcleo de la firma</span>
+          <h2>Defensa jurídica construida alrededor del expediente, no de una etiqueta.</h2>
+          <p class="lead">ASINN FIRMA JURÍDICA concentra su intervención en controversias, medios de defensa, impugnaciones, amparo, control constitucional, ejecución y expedientes que requieren análisis profundo. La especialidad es transversal: la materia puede cambiar; la metodología de defensa permanece.</p>
+        </div>
+
+        <div class="core-grid">
+          <article class="core-card reveal">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Litigio y defensa estratégica</h3>
+            <p>Diseño y conducción de acciones, contestaciones, incidentes, audiencias, pruebas y actuaciones procesales orientadas a un objetivo jurídico definido.</p>
+          </article>
+          <article class="core-card reveal">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Impugnación y recursos</h3>
+            <p>Revisión técnica de resoluciones y determinación del medio de defensa procedente, sus agravios, plazo, efectos y relación con etapas posteriores.</p>
+          </article>
+          <article class="core-card reveal">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Amparo y control constitucional</h3>
+            <p>Análisis de actos, omisiones y resoluciones de autoridad para determinar la procedencia de amparo directo, indirecto, suspensión y recursos propios del juicio constitucional.</p>
+          </article>
+          <article class="core-card reveal">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Omisiones, tutela e impulso procesal</h3>
+            <p>Estudio de asuntos que no avanzan, autoridades que no resuelven y afectaciones derivadas de inactividad, incluyendo mecanismos ordinarios y constitucionales cuando correspondan.</p>
+          </article>
+          <article class="core-card reveal">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Ejecución y cumplimiento</h3>
+            <p>Actuaciones posteriores a una resolución favorable para buscar que lo reconocido jurídicamente pueda convertirse en un resultado efectivo.</p>
+          </article>
+          <article class="core-card reveal">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Revisión de expedientes complejos</h3>
+            <p>Reconstrucción documental, cronología procesal, identificación de resoluciones, recursos, omisiones, pendientes y opciones para redefinir la estrategia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container defense-banner reveal">
+        <div class="defense-banner-copy">
+          <span class="eyebrow">Intervención jurídica</span>
+          <h2>La estrategia no comienza escogiendo un juicio.</h2>
+          <p>Comienza determinando el objetivo. Proteger, defender, impugnar, suspender, exigir, corregir, obtener respuesta, recuperar o ejecutar requieren mecanismos distintos y pueden exigir actuaciones coordinadas.</p>
+          <p>La negociación puede formar parte de la estrategia cuando resulte útil, incluso después de iniciar medios de defensa o litigio; no sustituye automáticamente la construcción de una posición procesal sólida.</p>
+        </div>
+        <div class="defense-banner-side">
+          <ul>
+            <li>Proteger frente a una afectación</li>
+            <li>Defender frente a una acción o procedimiento</li>
+            <li>Impugnar una decisión</li>
+            <li>Obtener respuesta ante una omisión</li>
+            <li>Exigir cumplimiento</li>
+            <li>Ejecutar una resolución</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="impugnacion">
+      <div class="container resource-grid">
+        <div class="reveal">
+          <span class="eyebrow">Impugnación y recursos</span>
+          <h2>Una resolución adversa exige identificar el recurso correcto, no solamente reaccionar.</h2>
+          <p class="lead">Cada medio de defensa tiene procedencia, plazo, requisitos, autoridad competente y efectos propios. La estrategia de impugnación también debe prever qué puede ocurrir después de la resolución del recurso.</p>
+          <div class="resource-note">No todos los medios existen en todos los procedimientos. Su procedencia depende de la legislación aplicable, la naturaleza del acto y la etapa procesal.</div>
+        </div>
+
+        <div class="resource-list reveal" aria-label="Medios de impugnación que pueden formar parte del análisis">
+          <div class="resource-item"><strong>Apelación</strong><span>Revisión de resoluciones cuando la legislación aplicable permite su impugnación ante un órgano superior.</span></div>
+          <div class="resource-item"><strong>Revocación</strong><span>Medio de defensa cuya procedencia depende del tipo de resolución y del procedimiento concreto.</span></div>
+          <div class="resource-item"><strong>Reclamación</strong><span>Análisis de resoluciones específicas para determinar si este recurso resulta procedente.</span></div>
+          <div class="resource-item"><strong>Queja</strong><span>Puede operar en distintos contextos procesales y también dentro del juicio de amparo, conforme al supuesto legal.</span></div>
+          <div class="resource-item"><strong>Revisión</strong><span>Recurso presente en diversos sistemas procesales y constitucionales, con reglas particulares según la materia.</span></div>
+          <div class="resource-item"><strong>Nulidad</strong><span>En ciertos asuntos la defensa requiere acudir a una vía contenciosa de nulidad frente a actos o resoluciones de autoridad.</span></div>
+          <div class="resource-item"><strong>Incidentes y otros medios</strong><span>Determinadas afectaciones requieren mecanismos internos diferentes de los recursos ordinarios, incluyendo mecanismos para impulsar el procedimiento.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="amparo">
+      <div class="container amparo-grid reveal">
+        <div class="amparo-copy">
+          <span class="eyebrow">Amparo y control constitucional</span>
+          <h2>El amparo es una herramienta de defensa constitucional. No una fórmula automática.</h2>
+          <p>Su análisis exige identificar con precisión el acto u omisión, la autoridad responsable, la afectación, la oportunidad procesal, los plazos y la vía que corresponda.</p>
+          <p>ASINN FIRMA JURÍDICA trabaja el amparo como parte de una estrategia completa: desde el estudio del expediente de origen hasta la suspensión, los recursos y el cumplimiento de las determinaciones constitucionales cuando proceda.</p>
+          <div class="hero-actions" style="margin-top:18px;margin-bottom:0;">
+            <a class="btn btn-light" href="#pagos">Pagar honorarios de amparo</a>
+          </div>
+        </div>
+        <div class="amparo-side">
+          <h3>Áreas de análisis dentro del control constitucional</h3>
+          <div class="amparo-points">
+            <div class="amparo-point">Amparo indirecto frente a determinados actos u omisiones de autoridad</div>
+            <div class="amparo-point">Amparo directo frente a resoluciones definitivas en los supuestos legales correspondientes</div>
+            <div class="amparo-point">Suspensión y medidas relacionadas con los efectos del acto reclamado</div>
+            <div class="amparo-point">Recursos y medios de impugnación dentro del juicio de amparo</div>
+            <div class="amparo-point">Cumplimiento y seguimiento de resoluciones constitucionales</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" id="expediente">
+      <div class="container file-grid">
+        <div class="file-visual reveal" aria-label="Metodología de expediente estratégico">
+          <div>
+            <span class="eyebrow">Expediente estratégico</span>
+            <div class="file-title">Un asunto complejo necesita una estructura documental que permita verlo completo.</div>
+          </div>
+          <div class="file-stack">
+            <span>Documentos y antecedentes</span>
+            <span>Cronología de actuaciones</span>
+            <span>Resoluciones y notificaciones</span>
+            <span>Plazos y pendientes</span>
+            <span>Investigación jurídica y jurisprudencial</span>
+            <span>Versiones de escritos y medios de defensa</span>
+          </div>
+        </div>
+
+        <div class="file-copy reveal">
+          <span class="eyebrow">Integración y control documental</span>
+          <h2>La estrategia depende de conocer el expediente, no de recordar fragmentos.</h2>
+          <p class="lead">ASINN FIRMA JURÍDICA dedica una parte importante del trabajo a reunir, digitalizar, ordenar y analizar la información útil del asunto. La finalidad no es únicamente archivar documentos: es convertirlos en una herramienta de litigio.</p>
+          <ul>
+            <li>Integración digital de documentos relevantes.</li>
+            <li>Clasificación de actuaciones, promociones, resoluciones y pruebas.</li>
+            <li>Construcción de cronologías procesales cuando el caso lo requiere.</li>
+            <li>Identificación de actuaciones faltantes, omisiones y plazos.</li>
+            <li>Investigación normativa, jurisprudencial y de antecedentes.</li>
+            <li>Organización de archivos digitales para trabajar y compartir documentación relevante con el cliente cuando corresponda.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top:34px;">
+        <div class="review-band reveal">
+          <div>
+            <h3>¿El expediente ya comenzó con otro abogado o lleva tiempo detenido?</h3>
+            <p>Puede realizarse una revisión estratégica para reconstruir el estado procesal, identificar resoluciones, medios pendientes, riesgos y opciones antes de decidir los siguientes pasos.</p>
+          </div>
+          <a class="btn btn-primary" href="#contacto">Solicitar revisión</a>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" id="conocimiento">
+      <div class="container knowledge-grid">
+        <div class="reveal">
+          <span class="eyebrow">Conocimiento jurídico</span>
+          <h2>Antes de tomar una decisión, hay que entender el problema.</h2>
+          <div class="knowledge-list">
+            <article class="knowledge-item"><span>Impugnación</span><h3>¿Qué recurso procede frente a una resolución?</h3><p>La respuesta depende de la resolución, la materia, la etapa, la notificación y la legislación aplicable.</p></article>
+            <article class="knowledge-item"><span>Amparo</span><h3>¿Cuándo debe analizarse un amparo directo o indirecto?</h3><p>El punto de partida es identificar el acto reclamado, la autoridad, la vía y la oportunidad procesal.</p></article>
+            <article class="knowledge-item"><span>Omisiones</span><h3>¿Qué hacer cuando una autoridad no resuelve?</h3><p>Primero debe determinarse si existe una obligación jurídicamente exigible y cuáles medios pueden utilizarse.</p></article>
+            <article class="knowledge-item"><span>Ejecución</span><h3>¿Qué sigue después de obtener una resolución favorable?</h3><p>La etapa de cumplimiento puede requerir actuaciones adicionales para materializar lo resuelto.</p></article>
+          </div>
+        </div>
+
+        <aside class="knowledge-box reveal">
+          <h3>El conocimiento también es una herramienta de defensa.</h3>
+          <p>ASINN FIRMA JURÍDICA puede desarrollar progresivamente contenidos sobre recursos, jurisprudencia, amparo, control constitucional, ejecución, omisiones y criterios relevantes.</p>
+          <p>La finalidad es convertir cuestiones jurídicas complejas en información que permita comprender opciones, riesgos y consecuencias.</p>
+          <a class="btn btn-secondary" href="#contacto">Solicitar información</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Información útil antes de una revisión.</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-item reveal"><h3>¿Necesito saber qué materia es mi asunto?</h3><p>No necesariamente. La primera revisión puede partir de los hechos, documentos, autoridad involucrada y estado del expediente para ubicar jurídicamente el problema.</p></article>
+          <article class="faq-item reveal"><h3>¿Pueden revisar un expediente que ya está en trámite?</h3><p>Sí puede analizarse un asunto iniciado para reconstruir su estado procesal, revisar actuaciones, resoluciones, plazos, medios utilizados y opciones pendientes.</p></article>
+          <article class="faq-item reveal"><h3>¿Toda resolución adversa puede impugnarse?</h3><p>No. La procedencia de un recurso depende del tipo de resolución, la legislación aplicable, la etapa y el plazo. Por eso la revisión debe ser concreta.</p></article>
+          <article class="faq-item reveal"><h3>¿Todo retraso de autoridad implica amparo?</h3><p>No. Primero debe analizarse la obligación de actuar, el procedimiento, los mecanismos ordinarios disponibles y si se actualizan los requisitos constitucionales.</p></article>
+          <article class="faq-item reveal"><h3>¿El amparo sustituye los recursos ordinarios?</h3><p>No de manera general. La relación entre medios ordinarios y control constitucional depende de las reglas de procedencia del caso concreto.</p></article>
+          <article class="faq-item reveal"><h3>¿Qué documentos conviene reunir?</h3><p>Resoluciones, notificaciones, promociones, contratos, denuncias, carpetas, oficios, comprobantes, correos y cualquier antecedente que permita reconstruir cronológicamente el asunto.</p></article>
+        </div>
+      </div>
+    </section>
+
+<section id="pagos" class="section"><div class="container contact-grid">
+<div><span class="eyebrow">Honorarios profesionales</span><h2>Pago de honorarios</h2>
+<p class="lead">Consulte el importe acordado con la firma antes de pagar. Su referencia identifica un pago único o una iguala mensual en pesos mexicanos.</p>
+<a href="#contacto" id="solicitar">Solicitar una referencia →</a></div>
+<form id="pago" class="contact-form" method="post" action="/api/honorarios">
+<h3>Consultar mi pago</h3>
+<div class="field"><label for="ref">Referencia privada</label><input name="ref" id="ref" autocomplete="off" spellcheck="false" required maxlength="32" placeholder="Ingrese el código de la firma"></div>
+<button class="btn btn-primary">Consultar referencia →</button>
+<output aria-live="polite"></output><div id="resumen" hidden>
+<strong id="importe"></strong><p id="detalle"></p>
+<label id="aviso" hidden><input type="checkbox" id="acepto"> Autorizo el cargo mensual hasta su cancelación. Puedo solicitar la cancelación a info@asinnfirma.com.</label>
+<button type="button" id="pagar" class="btn btn-primary" style="margin-top:16px">Continuar a Stripe →</button></div>
+<small>El pago corresponde al servicio acordado. Verifique la referencia y la modalidad antes de continuar.</small></form></div></section>
+<section id="contacto" class="section section-dark"><div class="container contact-grid">
+<div class="contact-intro"><span class="eyebrow">Primer contacto</span><h2>Cuéntenos qué está ocurriendo.</h2><p class="lead">Describa su situación en pocas palabras. Evite incluir documentos o información confidencial.</p></div>
+<form class="contact-form" id="consulta" method="post" action="/api/consulta">
+<div class="field"><label for="nombre">Nombre</label><input required maxlength="90" autocomplete="name" id="nombre" name="nombre"></div>
+<div class="field"><label for="medio">Teléfono, WhatsApp o correo electrónico</label><input required maxlength="150" id="medio" name="medio"></div>
+<div class="field"><label for="mensaje">Mensaje breve</label><textarea required maxlength="1400" id="mensaje" name="mensaje"></textarea></div>
+<input hidden tabindex="-1" autocomplete="off" name="website">
+<small>Usaremos sus datos para atender su consulta. <a href="#privacidad">Privacidad</a></small>
+<button class="btn btn-primary">Enviar consulta →</button><output aria-live="polite"></output></form></div></section>
+    <section class="contact-hub-section" id="ubicacion">
+      <div class="container contact-hub-shell">
+        <div class="contact-hub-card reveal">
+          <span class="eyebrow">Contacto y redes</span>
+          <h2>ASINN FIRMA JURÍDICA, más cerca.</h2>
+          <p class="contact-hub-copy">Elija el canal que le resulte más cómodo. Los accesos llevan directamente a nuestros medios oficiales y a la ubicación del despacho en Aguascalientes.</p>
+
+          <div class="direct-contact-grid" aria-label="Datos de contacto de ASINN FIRMA JURÍDICA">
+            <a class="direct-contact contact-whatsapp" href="https://wa.me/524492588768?text=Hola%20ASINN.%20Quisiera%20solicitar%20informaci%C3%B3n%20sobre%20un%20asunto%20jur%C3%ADdico." target="_blank" rel="noopener" data-track="whatsapp_click">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 3.5A11.7 11.7 0 0 0 12.1 0C5.6 0 .3 5.2.3 11.7c0 2.1.5 4.1 1.6 5.9L0 24l6.6-1.7a12 12 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.2 11.8-11.7 0-3.1-1.2-6.1-3.5-8.5ZM12.2 21.7h-.1c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.9 1 1-3.8-.2-.4a9.6 9.6 0 0 1-1.5-5.3A9.8 9.8 0 0 1 12.1 2a9.8 9.8 0 0 1 9.9 9.8 9.8 9.8 0 0 1-9.8 9.9Z"/></svg></span>
+              <span><strong>WhatsApp</strong><span>449 258 8768</span></span>
+            </a>
+            <a class="direct-contact contact-email" href="mailto:info@asinnfirma.com" data-track="email_click">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span>
+              <span><strong>Correo</strong><span>info@asinnfirma.com</span></span>
+            </a>
+            
+            
+          </div>
+
+          <div class="social-heading">Redes y canales oficiales</div>
+          <div class="social-grid" aria-label="Redes sociales oficiales de ASINN FIRMA JURÍDICA">
+            <a class="social-card social-facebook" href="https://www.facebook.com/asinnfirmajuridica/" target="_blank" rel="noopener" data-track="social_facebook_firma"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v9h4v-9h3.2l.8-4H13V9c0-.7.3-1 1-1Z"/></svg></span><strong>Facebook</strong></a>
+            <a class="social-card social-instagram" href="https://www.instagram.com/asinnfirma/" target="_blank" rel="noopener" data-track="social_instagram"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm6-1h.01"/></svg></span><strong>Instagram</strong></a>
+            <a class="social-card social-threads" href="https://www.threads.com/@asinnfirma" target="_blank" rel="noopener" data-track="social_threads"><span class="social-icon" aria-hidden="true" style="font-size:1.35rem;font-weight:900">@</span><strong>Threads</strong></a>
+          </div>
+        </div>
+
+        <div class="map-card reveal">
+          <div class="map-head">
+            <span class="eyebrow">Ubicación</span>
+            <h3>ASINN FIRMA JURÍDICA en Aguascalientes</h3>
+            <p>Av. Lic. Adolfo López Mateos Oriente 435-B, Barrio del Encino, C.P. 20240, Aguascalientes, Ags., México.</p>
+          </div>
+          <div class="map-frame">
+            <iframe title="Ubicación de ASINN FIRMA JURÍDICA en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=ASINN%20%7C%20FIRMA%20JUR%C3%8DDICA%20ESTRAT%C3%89GICA%2C%20Av.%20Adolfo%20L%C3%B3pez%20Mateos%20Ote.%20435-b%2C%20Barrio%20del%20Encino%2C%2020240%20Aguascalientes%2C%20Ags.&output=embed"></iframe>
+          </div>
+          <div class="map-actions">
+            <a class="btn btn-primary" href="https://maps.app.goo.gl/pNRXDRmVZ8uPtFUb9" target="_blank" rel="noopener" data-track="maps_click">Abrir en Google Maps <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section></main><footer><div class="container"><span>© 2026 ASINN FIRMA JURÍDICA</span><details id="privacidad"><summary>Privacidad y contacto</summary><p>ASINN FIRMA JURÍDICA, Av. López Mateos Ote. 435-B, Barrio del Encino, Aguascalientes, recibe su nombre, medio de contacto y mensaje para dar seguimiento a su solicitud. El formulario envía esta información al correo del despacho. Los datos de tarjeta se introducen directamente en Stripe. Para consultar, corregir o solicitar la eliminación de sus datos, escriba a info@asinnfirma.com.</p></details></div></footer>  <div class="floating-contact" aria-label="Canales de contacto rápido">
+    <a class="float-btn float-messenger" href="https://m.me/asinnfirmajuridica" target="_blank" rel="noopener" aria-label="Abrir Messenger de ASINN" data-track="messenger_click">
+      <span class="float-label">Messenger</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.8 7.2V22l3.5-1.9c.9.3 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2Zm1 12.4-2.5-2.7-4.8 2.7 5.3-5.6 2.6 2.7 4.7-2.7-5.3 5.6Z"/></svg>
+    </a>
+    <a class="float-btn float-whatsapp" href="https://wa.me/524492588768?text=Hola%20ASINN.%20Quisiera%20solicitar%20informaci%C3%B3n%20sobre%20un%20asunto%20jur%C3%ADdico." target="_blank" rel="noopener" aria-label="Abrir WhatsApp de ASINN" data-track="whatsapp_click">
+      <span class="float-label">WhatsApp</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.7 11.7 0 0 0 12.1 0C5.6 0 .3 5.2.3 11.7c0 2.1.5 4.1 1.6 5.9L0 24l6.6-1.7a12 12 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.2 11.8-11.7 0-3.1-1.2-6.1-3.5-8.5ZM12.2 21.7h-.1c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.9 1 1-3.8-.2-.4a9.6 9.6 0 0 1-1.5-5.3A9.8 9.8 0 0 1 12.1 2a9.8 9.8 0 0 1 9.9 9.8 9.8 9.8 0 0 1-9.8 9.9Zm5.4-7.3c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.3-.4.3-.7.1a8 8 0 0 1-2.4-1.5 8.9 8.9 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.5 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+    </a>
+  </div>
+
+  <a class="back-top" href="#top" id="backTop" aria-label="Volver arriba">↑</a>
+<script>
+const $=id=>document.getElementById(id), nav=$('mainNav'), toggle=document.querySelector('.menu-toggle');
+function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('scroll',()=>$('backTop').classList.toggle('show',scrollY>440),{passive:true});
+$('solicitar').onclick=()=>{if(!$('mensaje').value)$('mensaje').value='Deseo solicitar una referencia para el pago de honorarios.'};
+document.querySelector('a[href="#privacidad"]').onclick=()=>{$('privacidad').open=true};
+let link='';
+$('ref').oninput=()=>{link='';$('resumen').hidden=true;$('pago').querySelector('output').textContent=''};
+$('acepto').onchange=()=>{$('pagar').disabled=!$('acepto').checked};
+$('pagar').onclick=()=>{if(link&&($('aviso').hidden||$('acepto').checked))location.assign(link)};
+for(const form of document.forms)form.onsubmit=async e=>{
+ e.preventDefault();const btn=form.querySelector('button'),out=form.querySelector('output'),data=new URLSearchParams(new FormData(form));
+ if(btn.disabled)return;btn.disabled=true;out.textContent='Procesando…';
+ if(form.id==='pago'){$('resumen').hidden=true;link='';$('ref').readOnly=true}
+ try{const res=await fetch(form.action,{method:'POST',body:data,signal:AbortSignal.timeout(18000)}), x=await res.json();
+ out.textContent=x.message??'No se pudo completar la solicitud.';
+ if(res.ok&&form.id==='consulta')form.reset();
+ if(res.ok&&x.url&&form.id==='pago'){
+ link=x.url;$('importe').textContent=x.amount+' MXN'+(x.monthly?' al mes':'');
+ $('detalle').textContent=x.monthly?'Iguala mensual con renovación automática.':'Pago único de honorarios.';
+ $('acepto').checked=false;$('aviso').hidden=!x.monthly;$('pagar').disabled=x.monthly;$('resumen').hidden=false}
+ }catch{out.textContent='No pudimos confirmar la solicitud. Comuníquese al 449 258 8768.'}
+ finally{btn.disabled=false;$('ref').readOnly=false}
+};
+if(/^#pago-[a-f0-9]{24}$/.test(location.hash)){$('ref').value=location.hash.slice(6);history.replaceState(null,'','#pagos');$('pagos').scrollIntoView();$('pago').requestSubmit()}
+</script></body></html>
