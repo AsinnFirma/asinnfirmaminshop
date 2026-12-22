@@ -1,11 +1,11 @@
 import { env } from 'cloudflare:workers';
 import type { APIRoute } from 'astro';
-import { processor } from '../../honorarios';
+import { processor, hostedLink } from '../../honorarios';
 export const prerender=false;
 const headers={'cache-control':'private, no-store'};
 export const GET:APIRoute=async()=>{
  try{return Response.json({available:!!(await processor())},{headers})}
- catch{return Response.json({available:false},{headers})}
+ catch(e){const mode=e instanceof Error&&e.message==='test'?'test':'unavailable';return Response.json({available:false,mode},{headers})}
 };
 export const POST:APIRoute=async({request,url})=>{
  const reply=(message:string,status=200)=>Response.json({message},{status,headers});
@@ -17,7 +17,11 @@ export const POST:APIRoute=async({request,url})=>{
  const limit=(env as unknown as {CHECKOUT_RATE_LIMITER:{limit:(k:{key:string})=>Promise<{success:boolean}>}}).CHECKOUT_RATE_LIMITER;
  if(!(await limit.limit({key:'fees:'+request.headers.get('cf-connecting-ip')})).success)return reply('Intente de nuevo en un minuto.',429);
  const row=await env.DB.prepare('SELECT session_id FROM asinn_honorarios WHERE ref=?').bind(ref).first<{session_id:string}>();
- if(!row)return reply(invalid,404);
+ if(!row){
+ const alt=await env.DB.prepare("SELECT link,amount,monthly FROM asinn_enlaces WHERE ref=? AND created_at>datetime('now','-24 hours')").bind(ref).first<{link:string,amount:number,monthly:number}>();
+ if(!alt||!hostedLink(alt.link))return reply(invalid,404);
+ return Response.json({message:'Compruebe el importe y la periodicidad en Stripe. Si ya pagó, evite repetir el cargo.',amount:'$'+alt.amount.toLocaleString('es-MX'),monthly:!!alt.monthly,url:hostedLink(alt.link)+'?client_reference_id='+ref},{headers});
+ }
  const stripe=await processor();if(!stripe)throw Error();
  const s=await stripe.checkout.sessions.retrieve(row.session_id);
  if(!s.livemode||s.client_reference_id!==ref||s.currency!=='mxn'||!s.amount_total)throw Error();

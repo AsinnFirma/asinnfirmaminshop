@@ -37,11 +37,13 @@ const cards = [
   <details class="mb-8 rounded-lg border border-line p-5">
     <summary>Honorarios · Crear referencia de pago en MXN</summary>
     <form method="post" action="/api/admin/honorarios">
-      <p class="my-4">Emita una referencia privada por el importe acordado. Verifique los cobros, renovaciones y cancelaciones en Stripe. La referencia inicia un solo Checkout y dura hasta 24 horas.</p>
+      <p class="my-4">Emita una referencia privada por el importe acordado. Verifique los cobros, renovaciones y cancelaciones en Stripe. La referencia dura hasta 24 horas.</p>
       <input type="hidden" name="ref" value={crypto.randomUUID().replaceAll('-', '').slice(0,24)} />
       <label>Modalidad <select required name="mode"><option value="">Seleccione</option><option value="payment">Pago único</option><option value="subscription">Iguala mensual recurrente</option></select></label>
       <label>Pesos MXN <input class="border p-2" required name="amount" type="number" min="10" max="999999" step="1" list="amounts" /></label>
       <datalist id="amounts">{[500,800,1000,8000,12000,15000].map(n=><option value={n}/>)}</datalist>
+      <p class="my-4"><label>Enlace de pago de Stripe (opcional) <input class="border p-2" type="url" name="hosted" maxlength="200" placeholder="https://buy.stripe.com/…" /></label></p>
+      <p class="my-4">Deje el campo vacío para generar una sesión con la clave activa. Si usa un enlace de Stripe, compruebe que el importe y la periodicidad coincidan y limite el enlace a un pago en Stripe. La vigencia de la referencia no desactiva el enlace original.</p>
       <button class="border p-2" type="submit">Generar enlace privado</button>
     </form>
   </details>
